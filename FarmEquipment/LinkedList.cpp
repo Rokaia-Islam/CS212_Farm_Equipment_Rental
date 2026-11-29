@@ -51,7 +51,29 @@ public:
         }
     }
     bool deleteById(int id);
-    Equipment *findById(int id);
+    Equipment *findById(int id)
+    {
+        if (isEmpty())
+        {
+            cout << "Inventory is empty";
+            return NULL;
+        }
+        else if (findById(id) == NULL)
+        {
+            cout << "Equipment with Id " << id << "not found" << endl;
+        }
+
+        Node *postion = head;
+        while (postion != NULL)
+        {
+            if (postion->data.id == id)
+            {
+                return &postion->data;
+            }
+            postion = postion->next;
+        }
+        return NULL;
+    }
     void displayEquipment() const
     {
         if (isEmpty())
