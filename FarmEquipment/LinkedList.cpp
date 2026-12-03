@@ -2,6 +2,7 @@
 #include <string>
 #include "Records.h"
 using namespace std;
+
 class LinkedList
 {
 private:
@@ -15,67 +16,61 @@ private:
 public:
     LinkedList()
     {
-        head = NULL;
+        head = nullptr;
     };
 
     bool isEmpty() const
     {
-        return (head == NULL);
+        return (head == nullptr);
     }
 
     int size() const
     {
-        int count = 0;
-        Node *current = head;
-        while (current != NULL)
+        int counter = 0;
+        Node *temp = head;
+        while (temp != nullptr)
         {
-            count++;
-            current = current->next;
+            counter++;
+            temp = temp->next;
         }
-        return count;
+        return counter;
     }
 
     bool addEquipment(const Equipment &e)
     {
-        if (isEmpty())
-        {
-            Node *newnode = new Node;
-            newnode->data = e;
-            newnode->next = NULL;
-            head = newnode;
-        }
-        else if (findById(e.id))
+        if (findById(e.id) != nullptr)
         {
             return false;
         }
+
+        Node *newnode = new Node;
+        newnode->data = e;
+        newnode->next = nullptr;
+
+        if (isEmpty())
+        {
+            head = newnode;
+        }
         else
         {
-            Node *newnode = new Node;
-            newnode->data = e;
-            newnode->next = NULL;
             Node *current = head;
-            while (current->next != NULL)
+            while (current->next != nullptr)
             {
                 current = current->next;
             }
             current->next = newnode;
-            return true;
         }
+        return true;
     }
-        Equipment *findById(int id)
+    Equipment *findById(int id)
     {
         if (isEmpty())
         {
-            cout << "Inventory is empty";
-            return NULL;
-        }
-        else if (findById(id) == NULL)
-        {
-            cout << "Equipment with Id " << id << "not found" << endl;
+            return nullptr;
         }
 
         Node *postion = head;
-        while (postion != NULL)
+        while (postion != nullptr)
         {
             if (postion->data.id == id)
             {
@@ -83,64 +78,104 @@ public:
             }
             postion = postion->next;
         }
-        return NULL;
+        return nullptr;
     }
     bool deleteById(int id)
-    { Node *temp;
-      if(findById(id))
-      {
-          
-      }
+    {
+        if (isEmpty())
+        {
+            cout << "Inventory is empty";
+            return false;
+        }
+        Equipment *target = findById(id);
+        if (target == nullptr)
+        {
+            return false;
+        }
+        if (target->isRented)
+        {
+            cout << "Cannot delete a rented equipment\n";
+            return false;
+        }
+        Node *prev, *delptr;
+        delptr = head;
+        prev = nullptr;
+        while (delptr != nullptr && delptr->data.id != id)
+        {
+            prev = delptr;
+            delptr = delptr->next;
+        }
+        if (delptr == nullptr)
+            return false;
+        if (prev == nullptr)
+        {
+            head = delptr->next;
+        }
+        else
+        {
+            prev->next = delptr->next;
+        }
+
+        delete delptr;
+        return true;
     }
 
     bool updateEquipment(int id, Equipment &e)
     {
-        if (findById(id))
+        Equipment *found = findById(id);
+
+        // Validation
+
+        if (found == nullptr)
         {
-            Equipment *found = findById(id);
-
-            // Validation
-
-            if (found == NULL)
-            {
-                cout << "Equipment with Id :" << id << "not Found" << endl;
-                return false;
-            }
-            if (e.dailyRate <= 0)
-            {
-                cout << "Daily rate must be positive" << endl;
-                return false;
-            }
-            found->name = e.name;
-            found->dailyRate = e.dailyRate;
-            found->type = e.type;
-            // isRented is changed only by rentEquipment() and returnEquipment()        }
+            cout << "Equipment with Id :" << id << "not Found" << endl;
+            return false;
         }
+        if (e.dailyRate <= 0)
+        {
+            cout << "Daily rate must be positive" << endl;
+            return false;
+        }
+        found->name = e.name;
+        found->dailyRate = e.dailyRate;
+        found->type = e.type;
+        return true;
+        // isRented is changed only by rentEquipment() and returnEquipment()
     }
     void displayEquipment() const
     {
         if (isEmpty())
         {
             cout << "Inventory is empty";
-            return;
         }
+        cout << "\n========== Equipment Inventory ==========\n";
+        cout << "ID\tName\tType\tDaily_Rate\tStatus\tRented By\n";
         Node *current = head;
-        while (current != NULL)
+        while (current != nullptr)
         {
-            cout << "ID" << current->data.id << "\t"
-                 << "Name" << current->data.name << "\t"
-                 << "Type" << current->data.type << "\t"
-                 << "IsRented" << current->data.isRented << "\t"
-                 << "RentedBy" << current->data.rentedBy << "\t"
-                 << "DailyRate" << current->data.dailyRate << "\t"
+            cout << current->data.id << "\t"
+                 << current->data.name << "\t"
+                 << current->data.type << "\t"
+                 << current->data.dailyRate << "\t"
+                 << (current->data.isRented ? "Rented" : "Available") << "\t"
+                 << current->data.rentedBy << "\t"
                  << endl;
             current = current->next;
+            cout << "==========================================\n";
         }
     }
 
     int toArray(Equipment arr[], int maxSize) const;
 };
 
-int main()
+
+  
+
+  int main()
 {
+   
+
+    return 0;
 }
+
+

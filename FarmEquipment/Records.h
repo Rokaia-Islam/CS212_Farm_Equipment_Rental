@@ -1,20 +1,20 @@
 #ifndef RECORDS_H
 #define RECORDS_H
-
+#include <string>
 struct Equipment
 {
     int id;
-    string name;
-    string type;
-    double dailyRate;
-    bool isRented;   // rented, returned, waiting
-    string rentedBy; // empty when available
+    std::string name;
+    std::string type;
+    double dailyRate; //  price for one day.
+    bool isRented;    // rented, returned, waiting
+     std::string rentedBy;  // empty when available
 };
 
 struct RentalRequest
 {
     int requestId;
-    string customerName;
+    std::string customerName;
     int equipmentId;
     int days;
 };
@@ -22,7 +22,7 @@ struct RentalRequest
 struct ReturnRecord
 {
     int equipmentId;
-    string customerName;
+    std::string customerName;
 };
 
 #endif
