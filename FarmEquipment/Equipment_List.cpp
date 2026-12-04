@@ -1,0 +1,235 @@
+#include <iostream>
+#include <string>
+#include <iomanip>
+#include "Records.h"
+#include "Equipment_List.h"
+using namespace std;
+
+bool LinkedList::isValid(const Equipment &e) const
+{
+
+    if (e.id <= 0)
+    {
+        return false;
+    }
+    if (e.dailyRate <= 0)
+    {
+        return false;
+    }
+    if (e.name.empty() || e.type.empty())
+    {
+        return false;
+    }
+
+    return true;
+}
+
+LinkedList::LinkedList()
+{
+    head = nullptr;
+    tail = nullptr;
+    count = 0;
+}
+LinkedList::~LinkedList()
+{
+    while (head != nullptr)
+    {
+        Node *temp = head;
+        head = head->next;
+        delete temp;
+    }
+    tail = nullptr;
+    count = 0;
+}
+bool LinkedList::isEmpty() const
+{
+    return (head == nullptr);
+}
+
+int LinkedList::size() const
+{
+    return count;
+}
+
+bool LinkedList::addEquipment(const Equipment &e)
+{
+
+    // Validation
+    if (!isValid(e))
+    {
+        return false;
+    }
+    if (findById(e.id) != nullptr)
+    {
+        return false;
+    }
+    Node *newnode = new Node;
+    newnode->data = e;
+    newnode->data.isRented = false;
+    newnode->data.rentedBy = "";
+
+    newnode->next = nullptr;
+
+    if (isEmpty())
+    {
+        head = tail = newnode;
+    }
+    else
+    {
+        tail->next = newnode;
+        tail = newnode;
+    }
+    count++;
+    return true;
+}
+Equipment *LinkedList::findById(int id)
+{
+    if (isEmpty())
+    {
+        return nullptr;
+    }
+
+    Node *postion = head;
+    while (postion != nullptr)
+    {
+        if (postion->data.id == id)
+        {
+            return &postion->data;
+        }
+        postion = postion->next;
+    }
+    return nullptr;
+}
+bool LinkedList::deleteById(int id)
+{
+    if (isEmpty())
+    {
+        return false;
+    }
+    Node *prev, *delptr;
+    delptr = head;
+    prev = nullptr;
+    while (delptr != nullptr && delptr->data.id != id)
+    {
+        prev = delptr;
+        delptr = delptr->next;
+    }
+    if (delptr == nullptr || delptr->data.isRented)
+        return false;
+    if (prev == nullptr) // if delptr= first node
+    {
+        head = delptr->next;
+    }
+    else
+    {
+        prev->next = delptr->next;
+    }
+    if (delptr == tail) // if delptr= last node
+    {
+        tail = prev;
+    }
+    delete delptr;
+    count--;
+    return true;
+}
+
+bool LinkedList::updateEquipment(int id, const Equipment &e)
+{ // Validation
+
+    if (e.id != id)
+    {
+        return false;
+    }
+    if (!isValid(e))
+    {
+        return false;
+    }
+
+    Equipment *found = findById(id);
+    if (found == nullptr)
+    {
+        return false;
+    }
+
+    found->name = e.name;
+    found->dailyRate = e.dailyRate;
+    found->type = e.type;
+    return true;
+    // isRented is changed only by rentEquipment() and returnEquipment()
+}
+bool LinkedList::rentEquipment(int id, const string &customerName)
+{
+    Equipment *found = findById(id);
+
+    if (found == nullptr || found->isRented)
+    {
+        return false;
+    }
+    if (customerName.empty())
+    {
+        return false;
+    }
+
+    found->isRented = true;
+    found->rentedBy = customerName;
+    return true;
+}
+bool LinkedList::returnEquipment(int id)
+{
+    Equipment *found = findById(id);
+
+    if (found == nullptr || !found->isRented)
+    {
+        return false;
+    }
+
+    found->isRented = false;
+    found->rentedBy = "";
+    return true;
+}
+void LinkedList::displayEquipment() const
+{
+    if (isEmpty())
+    {
+        cout << "Inventory is empty \n";
+        return;
+    }
+    cout << "\n================== Equipment Inventory ==================\n";
+    cout << "ID\tName\tType\tDaily_Rate\tStatus\tRented By\n";
+    Node *current = head;
+    while (current != nullptr)
+    {
+        cout << current->data.id << "\t"
+             << current->data.name << "\t"
+             << current->data.type << "\t"
+             << fixed << setprecision(1) << current->data.dailyRate << "\t"
+             << (current->data.isRented ? "Rented" : "Available") << "\t"
+             << current->data.rentedBy << "\t"
+             << endl;
+        current = current->next;
+    }
+    cout << "=========================================================\n";
+}
+
+int LinkedList::copytoArray(Equipment arr[], int maxSize) const
+{
+    // Validation
+    if (arr == nullptr || maxSize <= 0)
+    {
+        return 0;
+    }
+    int copied = 0;
+    Node *current = head;
+    while (current != nullptr && copied < maxSize)
+    {
+        arr[copied] = current->data;
+        copied++;
+        current = current->next;
+    }
+    if (current != nullptr)
+    {
+        cout << " Array is full...Some elements were not copied\n";
+    }
+
+    return copied;
+}

@@ -6,9 +6,9 @@ struct Equipment
     int id;
     std::string name;
     std::string type;
-    double dailyRate; //  price for one day.
-    bool isRented;    // rented, returned, waiting
-     std::string rentedBy;  // empty when available
+    double dailyRate;     //  price for one day.
+    bool isRented;        // rented 1, returned 0
+    std::string rentedBy; // empty when available
 };
 
 struct RentalRequest
