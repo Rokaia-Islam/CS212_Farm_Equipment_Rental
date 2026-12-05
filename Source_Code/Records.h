@@ -12,18 +12,17 @@ struct Equipment{
     string rentedBy;
 };
 
-struct RentalRequest{
-    int request_id;
-    int equipment_id;
+struct RentalRequest {
+    int requestId;
+    string customerName;
+    int equipmentId;
     int days;
-    string customerName;
 };
 
-struct ReturnRecord{
-    int  equipment_id;
+struct ReturnRecord {
+    int equipmentId;
     string customerName;
 };
-
 
 
 #endif
