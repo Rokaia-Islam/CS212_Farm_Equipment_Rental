@@ -3,10 +3,7 @@
 #include <iostream>
 #include <string>
 using namespace std;
-struct ReturnRecord {
-	int equipmentId;
-	string customerName;
-};
+
 class ReturnStack {
 private:
 	static const int CAPACITY = 50;
