@@ -1,32 +1,34 @@
 #ifndef RECORDS_H
 #define RECORDS_H
-#include<string>
+#include <string>
 using namespace std;
 
-struct Equipment{
+struct Equipment
+{
     int id;
     string name;
     string type;
     double dailyRate;
     bool isRented;
     string rentedBy;
+    int rentedDays;
 };
 
-struct RentalRequest {
+
+struct RentalRequest
+{
     int requestId;
     string customerName;
     int equipmentId;
     int days;
 };
 
-struct ReturnRecord {
+struct ReturnRecord
+{
     int equipmentId;
     string customerName;
+    int days;
+    int totalCost;
 };
 
-
 #endif
-
-
-
-

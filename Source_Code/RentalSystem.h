@@ -16,8 +16,7 @@ private:
     BST equipmentTree;
     Queue rentalQueue;
     ReturnStack returnHistory;
-
-public:
+ public:
     // Catalog(always change BOTH list and tree)
     bool addEquipment(const Equipment &e);
     bool updateEquipment(int id, const Equipment &e);
