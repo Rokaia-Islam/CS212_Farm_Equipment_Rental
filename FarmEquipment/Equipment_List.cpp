@@ -65,8 +65,7 @@ bool LinkedList::addEquipment(const Equipment &e)
     }
     Node *newnode = new Node;
     newnode->data = e;
-    newnode->data.isRented = false;
-    newnode->data.rentedBy = "";
+
 
     newnode->next = nullptr;
 
