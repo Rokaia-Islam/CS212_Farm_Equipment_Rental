@@ -1,5 +1,6 @@
 #ifndef RETURNSTACK_H
 #define RETURNSTACK_H
+#include"Records.h"
 #include <iostream>
 #include <string>
 using namespace std;
