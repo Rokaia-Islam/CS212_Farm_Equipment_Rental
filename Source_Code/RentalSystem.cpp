@@ -29,12 +29,12 @@ bool RentalSystem::deleteEquipment(int id)
     Equipment *foundList = inventory.findById(id);
     Equipment *foundTree =equipmentTree.findEquipment(id);
     // Check if equipment exists in LinkedList and BST
-    if (foundList == nullptr)
+    if (foundList == nullptr||foundTree==nullptr)
     {
         return false;
     }
     // check if equipment is rented
-    if (foundList->isRented)
+    if (foundList->isRented||foundTree->isRented)
     {
         return false;
     }
@@ -48,7 +48,7 @@ bool RentalSystem::deleteEquipment(int id)
     // Delete from BST
     if (!equipmentTree.removeEquipment(id))
     {
-        // rollback
+        
         inventory.addEquipment(backup);
         return false;
     }
