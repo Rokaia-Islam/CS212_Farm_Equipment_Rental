@@ -294,18 +294,15 @@ bool BST::returnEquipment(int id){
 
 bool BST::updateEquipment(int id ,const string &newName,const string & newType,double newRate ){
     if(isempty()){
-        cout<<"Error: Equipment Catalog is Empty."<<endl;
         return false;
     }
 
-    if (newRate<0){
-        cout<<"Error: Daily rate cannot be negative"<<endl;
+    if (newRate<=0||newName.empty()||newType.empty()){
         return false;
     }
 
     node* target=search(root,id);
     if(target == NULL){
-        cout<<"Error: Equipment with ID "<<id<<" not found."<<endl;
         return false;
     }
 
