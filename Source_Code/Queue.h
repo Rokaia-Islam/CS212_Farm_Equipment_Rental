@@ -6,14 +6,14 @@ using namespace std;
 #include"Records.h"
 
 
-struct node {
+struct reqNode {
 	struct RentalRequest data;
-	struct node* next;
+	struct reqNode* next;
 };
 
 class Queue {
-	struct node* front;
-	struct node* rear;
+	struct reqNode* front;
+	struct reqNode* rear;
 	int count;
 public:
 
