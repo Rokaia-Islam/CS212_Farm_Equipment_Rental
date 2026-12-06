@@ -19,7 +19,7 @@ private:
  public:
     // Catalog(always change BOTH list and tree)
     bool addEquipment(const Equipment &e);
-    bool updateEquipment(int id, const Equipment &e);
+    bool updateEquipment(int id,const string &newName, const string &newType,double newRate );
     bool deleteEquipment(int id);
     // Rent Workflow (Queue)
     double calculateCost(int id, int days) const;
