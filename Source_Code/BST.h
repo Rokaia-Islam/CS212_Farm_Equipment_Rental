@@ -21,6 +21,7 @@ class BST {
     node* insert(node* r,const Equipment& e,bool& inserted);
     bool insertEquipment(const Equipment& e);//wrapper function
     node* search(node* r,int id) const;
+    node* findEquipment(int id) const;
     node* findMax(node* r) const;
     node* findMin(node* r) const;
     node* remove(node* r,int id,bool& removed);
