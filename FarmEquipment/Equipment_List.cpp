@@ -12,11 +12,8 @@ bool LinkedList::isValid(const Equipment &e) const
     {
         return false;
     }
-    if (e.dailyRate <= 0)
-    {
-        return false;
-    }
-    if (e.name.empty() || e.type.empty())
+
+    if (e.dailyRate <= 0 || e.name.empty() || e.type.empty())
     {
         return false;
     }
@@ -66,7 +63,6 @@ bool LinkedList::addEquipment(const Equipment &e)
     Node *newnode = new Node;
     newnode->data = e;
 
-
     newnode->next = nullptr;
 
     if (isEmpty())
@@ -87,7 +83,10 @@ Equipment *LinkedList::findById(int id)
     {
         return nullptr;
     }
-
+    if (id <= 0)
+    {
+        return nullptr;
+    }
     Node *postion = head;
     while (postion != nullptr)
     {
@@ -102,6 +101,10 @@ Equipment *LinkedList::findById(int id)
 bool LinkedList::deleteById(int id)
 {
     if (isEmpty())
+    {
+        return false;
+    }
+        if (id <= 0)
     {
         return false;
     }
@@ -132,14 +135,17 @@ bool LinkedList::deleteById(int id)
     return true;
 }
 
-bool LinkedList::updateEquipment(int id, const Equipment &e)
+bool LinkedList::updateEquipment(int id,
+                                 const string &newName,
+                                 const string &newType,
+                                 double newRate)
 { // Validation
 
-    if (e.id != id)
+    if (id <= 0)
     {
         return false;
     }
-    if (!isValid(e))
+    if (newName.empty() || newType.empty() || newRate <= 0)
     {
         return false;
     }
@@ -150,9 +156,9 @@ bool LinkedList::updateEquipment(int id, const Equipment &e)
         return false;
     }
 
-    found->name = e.name;
-    found->dailyRate = e.dailyRate;
-    found->type = e.type;
+    found->name = newName;
+    found->dailyRate = newRate;
+    found->type = newType;
     return true;
     // isRented is changed only by rentEquipment() and returnEquipment()
 }
