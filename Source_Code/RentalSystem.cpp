@@ -27,14 +27,14 @@ bool RentalSystem::addEquipment(const Equipment &e)
 bool RentalSystem::deleteEquipment(int id)
 {
     Equipment *foundList = inventory.findById(id);
-    Equipment *foundTree =equipmentTree.findEquipment(id);
+    Equipment *foundTree = equipmentTree.findEquipment(id);
     // Check if equipment exists in LinkedList and BST
-    if (foundList == nullptr||foundTree==nullptr)
+    if (foundList == nullptr || foundTree == nullptr)
     {
         return false;
     }
     // check if equipment is rented
-    if (foundList->isRented||foundTree->isRented)
+    if (foundList->isRented || foundTree->isRented)
     {
         return false;
     }
@@ -48,19 +48,87 @@ bool RentalSystem::deleteEquipment(int id)
     // Delete from BST
     if (!equipmentTree.removeEquipment(id))
     {
-        
+
         inventory.addEquipment(backup);
         return false;
     }
     return true;
 }
+bool RentalSystem::updateEquipment(int id, const string &newName, const string &newType, double newRate)
+{
 
-bool RentalSystem::updateEquipment(int id,const string &newName, const string &newType,double newRate ){
-
-    if(!equipmentTree.updateEquipment(id,newName,newType,newRate)){
+    if (!equipmentTree.updateEquipment(id, newName, newType, newRate))
+    {
         return false;
     }
 
-    return inventory.updateEquipment(id,newName,newType,newRate);
+    return inventory.updateEquipment(id, newName, newType, newRate);
+}
 
+double RentalSystem::calculateCost(int id, int days) const
+{
+    Equipment *e = equipmentTree.findEquipment(id);
+    if (e == nullptr || days < 1)
+    {
+        return -1;
+    }
+    return e->dailyRate * days;
+}
+
+bool RentalSystem::submitRequest(const RentalRequest &req)
+{
+    if (req.requestId <= 0 || req.customerName.empty() || req.days < 0)
+    {
+        return false;
+    }
+    if (inventory.findById(req.equipmentId) == nullptr)
+    {
+        return false;
+    }
+    if (rentalQueue.contains(req.equipmentId))
+    {
+        return false;
+    }
+    rentalQueue.Enqueue(req);
+    return true;
+}
+bool RentalSystem::processNextRequest(RentalRequest &processed, double &cost)
+{
+    RentalRequest next;
+    if (!rentalQueue.Front(next))
+    {
+        return false;
+    }
+    Equipment *e = inventory.findById(next.equipmentId);
+    Equipment *treeEquipment = equipmentTree.findEquipment(next.equipmentId);
+    if (e == nullptr && treeEquipment == nullptr)
+    {
+        rentalQueue.Dequeue(processed);
+        return false;
+    }
+    if (e == nullptr || treeEquipment == nullptr)
+    {
+        return false;
+    }
+    if (e->isRented || treeEquipment->isRented)
+    {
+        return false;
+    }
+    if (!inventory.rentEquipment(next.equipmentId, next.customerName))
+    {
+
+        return false;
+    }
+    if (!equipmentTree.rentEquipment(next.requestId, next.customerName))
+    {
+        inventory.returnEquipment(next.equipmentId);
+        return false;
+    }
+    cost = calculateCost(next.equipmentId, next.days);
+    rentalQueue.Dequeue(processed);
+    return true;
+}
+void RentalSystem::displayPendingRequest() const
+{
+    rentalQueue.Display();
 }

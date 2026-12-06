@@ -29,8 +29,8 @@ public:
     // pointer, or nullptr
     void displayEquipment() const; // prints all equipment as a table
     bool updateEquipment(int id,
-                         const string &newName,
-                         const string &newType,
+                         const std::string &newName,
+                         const std::string &newType,
                          double newRate);
 
     bool isEmpty() const; // check if list is empty

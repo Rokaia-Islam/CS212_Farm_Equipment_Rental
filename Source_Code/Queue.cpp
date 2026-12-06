@@ -48,7 +48,7 @@ bool Queue::Front( struct RentalRequest &val) const{
 	return true;
 }
 bool Queue::isEmpty()const {
-	return Front == NULL;
+	return front == nullptr;
 }
 int Queue::size()const {
 	return count;
@@ -56,20 +56,20 @@ int Queue::size()const {
 }
 void Queue::Display()const {
 	struct reqNode* temp = front;
-	if (Front == NULL) {
+	if (front== NULL) {
 		cout << "Queue is empty" << endl;
 		return;
 	}
 	cout << "Queue elemnts are:" << endl;
 	while (temp != NULL) {
-		cout << temp->data.RequestId << "|" << temp->data.customername << "|" << temp->data.equipmentid << "|" << temp->data.days << endl;
+		cout << temp->data.requestId << "|" << temp->data.customerName << "|" << temp->data.equipmentId << "|" << temp->data.days << endl;
 		temp = temp->next;
 	}
 }
 bool Queue::contains(int id) const {
 	struct reqNode* temp = front;
 	while (temp != NULL) {
-		if (temp->data.RequestId == id)
+		if (temp->data.requestId == id)
 			return true;
 		temp = temp->next;
 	}
