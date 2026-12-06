@@ -70,6 +70,10 @@ node* BST::search(node*r,int id) const{
     }
 }
 
+node* BST::findEquipment(int id) const{
+    return search(root,id);
+}
+
 node* BST::findMin(node* r) const{
     if(r==NULL){
         return NULL;
