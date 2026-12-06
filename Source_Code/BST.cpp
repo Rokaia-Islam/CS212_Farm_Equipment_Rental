@@ -70,8 +70,13 @@ node* BST::search(node*r,int id) const{
     }
 }
 
-node* BST::findEquipment(int id) const{
-    return search(root,id);
+Equipment* BST::findEquipment(int id) const{
+    node*found=search(root,id);
+    if(found==nullptr)
+    {
+        return nullptr;
+    }
+    return &found->item;
 }
 
 node* BST::findMin(node* r) const{

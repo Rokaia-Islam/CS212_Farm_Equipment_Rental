@@ -27,7 +27,7 @@ bool RentalSystem::addEquipment(const Equipment &e)
 bool RentalSystem::deleteEquipment(int id)
 {
     Equipment *foundList = inventory.findById(id);
-    // Equipment *foundTree =equipmentTree.  needed function search(id )
+    Equipment *foundTree =equipmentTree.findEquipment(id);
     // Check if equipment exists in LinkedList and BST
     if (foundList == nullptr)
     {
