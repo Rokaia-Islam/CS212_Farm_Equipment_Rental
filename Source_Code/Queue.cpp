@@ -1,3 +1,4 @@
+
 #include"Queue.h"
 using namespace std;
 
@@ -11,7 +12,7 @@ Queue::~Queue() {
 	clear();
 }
 void Queue::Enqueue(struct RentalRequest val) {
-	struct node* temp = new node;
+	struct reqNode* temp = new reqNode;
 	temp->data = val;
 	temp->next = NULL;
 	if (rear == NULL) {
@@ -29,7 +30,7 @@ bool Queue::Dequeue(struct RentalRequest& val) {
 	if (front == NULL) {
 		return false;
 	}
-	struct node* temp = front;
+	struct reqNode* temp = front;
 	val = front->data;
 	front = front->next;
 	if (front == NULL) {
@@ -54,7 +55,7 @@ int Queue::size()const {
 
 }
 void Queue::Display()const {
-	struct node* temp = front;
+	struct reqNode* temp = front;
 	if (Front == NULL) {
 		cout << "Queue is empty" << endl;
 		return;
@@ -66,7 +67,7 @@ void Queue::Display()const {
 	}
 }
 bool Queue::contains(int id) const {
-	struct node* temp = front;
+	struct reqNode* temp = front;
 	while (temp != NULL) {
 		if (temp->data.RequestId == id)
 			return true;
