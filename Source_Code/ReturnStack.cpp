@@ -45,5 +45,6 @@ void ReturnStack::display() const {
 
 }
 	void ReturnStack::clear(){
-		top=-1;}
+		top=-1;
+	}
 
