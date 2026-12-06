@@ -42,6 +42,8 @@ void ReturnStack::display() const {
 			returns[i].customerName << endl;
 		cout << "_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n";
 	}
+
+}
 	void ReturnStack::clear(){
 		top=-1;}
-}
+
