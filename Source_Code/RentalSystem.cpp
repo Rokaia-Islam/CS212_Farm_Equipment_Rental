@@ -54,3 +54,13 @@ bool RentalSystem::deleteEquipment(int id)
     }
     return true;
 }
+
+bool RentalSystem::updateEquipment(int id,const string &newName, const string &newType,double newRate ){
+
+    if(!equipmentTree.updateEquipment(id,newName,newType,newRate)){
+        return false;
+    }
+
+    return inventory.updateEquipment(id,newName,newType,newRate);
+
+}
