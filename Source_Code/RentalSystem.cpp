@@ -132,3 +132,46 @@ void RentalSystem::displayPendingRequest() const
 {
     rentalQueue.Display();
 }
+
+bool RentalSystem::returnEquipment(int id, ReturnRecord &result){
+    if(returnHistory.isFull()){
+        return false;
+    }
+
+    node* target = equipmentTree.search(equipmentTree.root,id);
+    if(target == nullptr || !target->item.isRented ){
+        return false;
+    }
+
+    string customer = target->item.rentedBy;
+
+    equipmentTree.returnEquipment(id);
+    inventory.returnEquipment(id);
+
+    result ={id , customer};
+    returnHistory.push(result);
+    return true;
+
+}
+
+bool RentalSystem::undoLastReturn(){
+    ReturnRecord last;
+    if(!returnHistory.pop(last)){
+        return false;
+    }
+
+    node* target = equipmentTree.search(equipmentTree.root,last.equipmentId);
+    if(target == nullptr || target->item.isRented){
+        returnHistory.push(last);
+        return false;
+    }
+
+    equipmentTree.rentEquipment(last.equipmentId,last.customerName);
+    inventory.rentEquipment(last.equipmentId,last.customerName);
+    return true;
+
+}
+
+void RentalSystem::displayReturnHistory() const {
+    returnHistory.display();
+}
