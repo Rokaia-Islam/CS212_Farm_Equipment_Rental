@@ -23,7 +23,6 @@ node* BST::insert(node* r,const Equipment& e,bool& inserted){
     }
 
     if(e.id==r->item.id){
-        cout<<"Error: Equipment with id"<<e.id<<"already exists."<<endl;
         inserted=false;
         return r;
 
@@ -43,7 +42,6 @@ node* BST::insert(node* r,const Equipment& e,bool& inserted){
 bool BST::insertEquipment(const Equipment& e){
 
     if(e.id<=0||e.dailyRate<0){
-        cout<<"Error: Invalid Equipment ID or Negative dailyRate"<<endl;
         return false;
     }
     bool inserted=false;
@@ -106,7 +104,6 @@ node* BST::findMax(node* r) const{
 node* BST::remove(node* r,int id,bool& removed){
     if(r==NULL){
         removed=false;
-        cout<<"Error: Equipment with ID "<<id<<"not found"<<endl;
         return NULL;
     }
 
@@ -119,7 +116,6 @@ node* BST::remove(node* r,int id,bool& removed){
     else{
 
         if(r->item.isRented){
-            cout<<"Error: cannot delete this Equipment ID "<<id<<"because it is currently rented by "<<r->item.rentedBy<<endl;
             removed=false;
             return r;
         }
@@ -160,7 +156,6 @@ node* BST::remove(node* r,int id,bool& removed){
 
 bool BST::removeEquipment(int id){
     if (isempty()){
-        cout<<"Error: Equipment catalog is Empty"<<endl;
         return false;
     }
     bool removed=false;
@@ -248,24 +243,19 @@ void BST::displayStatus() const{
 
 bool BST::rentEquipment(int id, const string& customer){
     if(isempty()){
-        cout<<"Error: Equipment Catalog is Empty."<<endl;
         return false;
     }
 
     if(customer.empty()){
-        cout<<"Error: Customer name cannot be empty."<<endl;
         return false;
     }
 
     node* target=search(root,id);
     if(target == NULL){
-        cout<<"Error: Equipment with ID "<<id<<" not found."<<endl;
         return false;
     }
 
     if(target->item.isRented){
-        cout<<"Error: Equipment ID "<<id <<" is already rented by "
-            <<target->item.rentedBy<<endl;
         return false;    
     }
 
@@ -276,18 +266,15 @@ bool BST::rentEquipment(int id, const string& customer){
 
 bool BST::returnEquipment(int id){
     if(isempty()){
-        cout<<"Error: Equipment Catalog is Empty."<<endl;
         return false;
     }
 
     node* target=search(root,id);
     if(target == NULL){
-        cout<<"Error: Equipment with ID "<<id<<" not found."<<endl;
         return false;
     }
 
      if(!target->item.isRented){
-        cout<<"Error: Equipment ID "<<id <<" is not currently rented."<<endl;
         return false;    
     }
 
