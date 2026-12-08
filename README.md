@@ -5,7 +5,7 @@
   <strong> Misr University for Science and Technology (MUST) – Faculty of Information Technology</strong>
 </p>
 
-<p>
+<p align="center">
   <strong>Academic Year:</strong> Fall 2026–2027<br>
   <strong>Practical Section:</strong> 7182<br>
   <strong>Team:</strong> 93
