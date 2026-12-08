@@ -13,7 +13,7 @@
 
 ## 1. Project Overview
 
-The **Farm Equipment Rental is a C++ console application thats helps manage farm equipment rentals.
+The **Farm Equipment Rental** is a C++ console application thats helps manage farm equipment rentals.
 Users can add ,update ,delete and search for equipment,manage rental requests ,record returns ,undo the last return ,view equipment details and rental status.
 All data structures in the project are implemented manually by the team.
 
