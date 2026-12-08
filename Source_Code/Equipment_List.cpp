@@ -238,3 +238,27 @@ int LinkedList::copytoArray(Equipment arr[], int maxSize) const
 
     return copied;
 }
+int LinkedList::countAvailable() const
+{
+    Node *current = head;
+    int Available = 0;
+    while (current != nullptr)
+    {
+        if (current->data.isRented == false)
+            Available++;
+        current = current->next;
+    }
+    return Available;
+}
+int LinkedList::countRented() const
+{
+    Node *current = head;
+    int Rented = 0;
+    while (current != nullptr)
+    {
+        if (current->data.isRented == true)
+            Rented++;
+        current = current->next;
+    }
+    return Rented;
+}

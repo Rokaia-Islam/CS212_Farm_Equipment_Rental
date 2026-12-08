@@ -39,6 +39,8 @@ public:
     int copytoArray(Equipment arr[], int maxSize) const; // returns number copied
     bool rentEquipment(int id, const std::string &customerName);
     bool returnEquipment(int id);
+    int countAvailable() const;
+    int countRented() const;
 };
 
 #endif

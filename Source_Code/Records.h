@@ -28,7 +28,7 @@ struct ReturnRecord
     int equipmentId;
     string customerName;
     int days;
-    int totalCost;
+    double totalCost;
 };
 
 #endif

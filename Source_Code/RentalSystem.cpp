@@ -77,7 +77,7 @@ double RentalSystem::calculateCost(int id, int days) const
 
 bool RentalSystem::submitRequest(const RentalRequest &req)
 {
-    if (req.requestId <= 0 || req.customerName.empty() || req.days < 0)
+    if (req.requestId <= 0 || req.customerName.empty() || req.days < 1)
     {
         return false;
     }
@@ -85,7 +85,13 @@ bool RentalSystem::submitRequest(const RentalRequest &req)
     {
         return false;
     }
-    if (rentalQueue.contains(req.equipmentId))
+    // update it
+    Equipment *e = equipmentTree.findEquipment(req.equipmentId); // check if the req id not duplicate
+    if (e == nullptr || e->isRented)
+    {
+        return false;
+    }
+    if (rentalQueue.contains(req.equipmentId) || rentalQueue.contains(req.requestId))
     {
         return false;
     }
@@ -119,7 +125,7 @@ bool RentalSystem::processNextRequest(RentalRequest &processed, double &cost)
 
         return false;
     }
-    if (!equipmentTree.rentEquipment(next.requestId, next.customerName))
+    if (!equipmentTree.rentEquipment(next.equipmentId, next.customerName))
     {
         inventory.returnEquipment(next.equipmentId);
         return false;
@@ -128,50 +134,74 @@ bool RentalSystem::processNextRequest(RentalRequest &processed, double &cost)
     rentalQueue.Dequeue(processed);
     return true;
 }
-void RentalSystem::displayPendingRequest() const
-{
-    rentalQueue.Display();
-}
 
-bool RentalSystem::returnEquipment(int id, ReturnRecord &result){
-    if(returnHistory.isFull()){
+// update it
+
+bool RentalSystem::returnEquipment(int id, ReturnRecord &result)
+{
+    if (returnHistory.isFull())
+    {
         return false;
     }
 
-    node* target = equipmentTree.search(equipmentTree.root,id);
-    if(target == nullptr || !target->item.isRented ){
+    node *target = equipmentTree.search(equipmentTree.root, id);
+    if (target == nullptr || !target->item.isRented)
+    {
         return false;
     }
 
     string customer = target->item.rentedBy;
+    if (!equipmentTree.returnEquipment(id))
 
-    equipmentTree.returnEquipment(id);
-    inventory.returnEquipment(id);
-
-    result ={id , customer};
+    {
+        return false;
+    }
+    if (!inventory.returnEquipment(id))
+    {
+        // rollback
+        equipmentTree.rentEquipment(id, customer);
+        return false;
+    }
+    result = {id, customer};
     returnHistory.push(result);
     return true;
-
 }
-
-bool RentalSystem::undoLastReturn(){
+// update it
+bool RentalSystem::undoLastReturn()
+{
     ReturnRecord last;
-    if(!returnHistory.pop(last)){
+    if (!returnHistory.pop(last))
+    {
         return false;
     }
 
-    node* target = equipmentTree.search(equipmentTree.root,last.equipmentId);
-    if(target == nullptr || target->item.isRented){
+    node *target = equipmentTree.search(equipmentTree.root, last.equipmentId);
+    if (target == nullptr || target->item.isRented)
+    {
         returnHistory.push(last);
         return false;
     }
 
-    equipmentTree.rentEquipment(last.equipmentId,last.customerName);
-    inventory.rentEquipment(last.equipmentId,last.customerName);
-    return true;
+    if (!equipmentTree.rentEquipment(last.equipmentId, last.customerName))
+    {
+        returnHistory.push(last);
+        return false;
+    }
+    if (!inventory.rentEquipment(last.equipmentId, last.customerName))
+    {
+        equipmentTree.returnEquipment(last.equipmentId);
+        returnHistory.push(last);
 
+        return false;
+    }
+    return true;
 }
 
-void RentalSystem::displayReturnHistory() const {
+void RentalSystem::displayReturnHistory() const
+{
     returnHistory.display();
+}
+void RentalSystem::displayPendingRequest() const
+{
+    rentalQueue.Display();
 }
