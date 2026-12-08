@@ -177,7 +177,7 @@ bool RentalSystem::processNextRequest(RentalRequest &processed, double &cost)
     if (listEquipment == nullptr && treeEquipment == nullptr)
     {
         cout << "[Error] Equipment with ID:" << next.equipmentId << "nolonger exists\n"
-             << "Request #" << next.equipmentId << "we removed from the Queue \n";
+             << "Request #" << next.requestId << "we removed from the Queue \n";
         rentalQueue.Dequeue(processed);
         return false;
     }
@@ -190,7 +190,7 @@ bool RentalSystem::processNextRequest(RentalRequest &processed, double &cost)
     {
 
         cout << "[Error] Equipment with ID:" << next.equipmentId << "is already rented\n"
-             << "Request #" << next.equipmentId << "must wait . \n";
+             << "Request #" << next.requestId << "must wait . \n";
 
         return false;
     }
@@ -207,8 +207,8 @@ bool RentalSystem::processNextRequest(RentalRequest &processed, double &cost)
         return false;
     }
 
-    listEquipment->isRented = next.days;
-    treeEquipment->isRented = next.days;
+    listEquipment->rentedDays = next.days;
+    treeEquipment->rentedDays = next.days;
 
     cost = calculateCost(next.equipmentId, next.days);
     rentalQueue.Dequeue(processed);
@@ -282,11 +282,13 @@ bool RentalSystem::undoLastReturn()
     }
 
     equipmentTree.rentEquipment(last.equipmentId, last.customerName);
+    inventory.rentEquipment(last.equipmentId, last.customerName);
+
     t->rentedDays = last.days;
     e->rentedDays = last.days;
     return true;
 }
-
+//======display=====
 void RentalSystem::displayInorder() const
 {
 

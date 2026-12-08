@@ -264,51 +264,54 @@ int LinkedList::countRented() const
 }
 void LinkedList::displayAvailable() const
 {
+
     Node *current = head;
     bool Available = false;
+    cout << "\n============= Available Equipment =============\n";
+
     while (current != nullptr)
     {
         if (current->data.isRented == false)
         {
-            cout << "\n============= Available Equipment =============\n";
             cout << "Equipment ID  :" << current->data.id << "\n"
                  << "Name  :" << current->data.name << "\n"
                  << "Type  :" << current->data.type << "\n"
                  << "DailyRate  :" << fixed << setprecision(1) << current->data.dailyRate
-                 <<"==================================================\n";
+                 << "==================================================\n";
 
             Available = true;
         }
 
         current = current->next;
-        if (!Available)
-        {
-            cout << "No available equipment found .\n ";
-        }
+    }
+    if (!Available)
+    {
+        cout << "No available equipment found .\n ";
     }
 }
 void LinkedList::displayRented() const
 {
-      Node *current = head;
+    Node *current = head;
     bool Rented = false;
+    cout << "\n============= Rented Equipment =============\n";
+
     while (current != nullptr)
     {
         if (current->data.isRented == true)
         {
-            cout << "\n============= Rented Equipment =============\n";
             cout << "Equipment ID  :" << current->data.id << "\n"
                  << "Name  :" << current->data.name << "\n"
                  << "Type  :" << current->data.type << "\n"
-                 << "Rented By  :" <<  current->data.rentedBy<<"\n"
-                 <<"==================================================\n";
+                 << "Rented By  :" << current->data.rentedBy << "\n"
+                 << "==================================================\n";
 
             Rented = true;
         }
 
         current = current->next;
-        if (!Rented)
-        {
-            cout << "No available equipment found .\n ";
-        }
+    }
+    if (!Rented)
+    {
+        cout << "No available equipment found .\n ";
     }
 }
