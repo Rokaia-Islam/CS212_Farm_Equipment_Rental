@@ -26,19 +26,21 @@ bool RentalSystem::checkPositiveNumber(double value, const string &fieldName) co
     }
     return true;
 }
-bool RentalSystem::checkNotEmpty(const string &value,const string &fieldName) const{
-    if(value.empty()){
-        cout<<"[Error] "<<fieldName<<" cannot be empty.\n";
+bool RentalSystem::checkNotEmpty(const string &value, const string &fieldName) const
+{
+    if (value.empty())
+    {
+        cout << "[Error] " << fieldName << " cannot be empty.\n";
         return false;
     }
     return true;
 }
 
-bool RentalSystem::checkEquipmentInfo(const string &name,const string &type,double rate) const{
-    return checkNotEmpty(name,"Name") &&
-           checkNotEmpty(type,"Type") &&
-           checkPositiveNumber(rate,"Daily rate");
-           
+bool RentalSystem::checkEquipmentInfo(const string &name, const string &type, double rate) const
+{
+    return checkNotEmpty(name, "Name") &&
+           checkNotEmpty(type, "Type") &&
+           checkPositiveNumber(rate, "Daily rate");
 }
 bool RentalSystem::checkEquipmentExists(int id)
 {
@@ -54,35 +56,30 @@ bool RentalSystem::addEquipment(const Equipment &input)
 
 {
     // add to linkedlist
-    if (!checkPositiveInt(input.id,"ID")||!checkEquipmentInfo(input.name,input.type,input.dailyRate))
+    if (!checkPositiveInt(input.id, "ID") || !checkEquipmentInfo(input.name, input.type, input.dailyRate))
     {
         return false;
     }
-    if (input.name.empty())
-    {
-        cout << "[Error] Name cannot be empty \n";
-    }
-    if (input.type.empty())
-    {
-        cout << "[Error] Type cannot be Empty \n";
-    }
-    if (input.type.empty())
-    {
-        cout << "[Error] Type cannot be Empty \n";
-    }
-    if (input.dailyRate <= 0)
-    {
-        cout << "[Error] DailyRate must be greater then 0 \n";
-    }
-    if (!inventory.findById(input.id) || equipmentTree.findEquipment(input.id))
-    {
-        cout << "[Error] ID must be greater then 0 \n";
 
+    if (inventory.findById(input.id) != nullptr || equipmentTree.findEquipment(input.id) != nullptr)
+    {
+        cout << "[Error] Equipment with ID" << input.id << "already exists \n";
+        return false;
+    }
+    Equipment e = input;
+    e.isRented = false;
+    e.rentedBy = "";
+    e.rentedDays = 0;
+
+    if (!inventory.addEquipment(e))
+    {
+        cout << "[Error] Could not add equipment to Linkedlist  \n";
         return false;
     }
     // add to BST
-    if (!equipmentTree.insertEquipment(input))
+    if (!equipmentTree.insertEquipment(e))
     {
+        cout << "[Error] Could not add equipment to BST . Undoing list insert \n";
         inventory.deleteById(e.id);
         return false;
     }
@@ -135,7 +132,12 @@ bool RentalSystem::updateEquipment(int id,const string &newName, const string &n
 double RentalSystem::calculateCost(int id, int days) const
 {
     Equipment *e = equipmentTree.findEquipment(id);
-    if (e == nullptr || days < 1)
+    if (e == nullptr)
+    {
+        cout << "[Error] Could not add equipment to BST . Undoing list insert \n";
+        return -1;
+    }
+    if (days < 1)
     {
         return -1;
     }
