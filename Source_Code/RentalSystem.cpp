@@ -217,63 +217,68 @@ bool RentalSystem::processNextRequest(RentalRequest &processed, double &cost)
 
 // update it
 
-bool RentalSystem::returnEquipment(int id, ReturnRecord &result)
-{
-    if (returnHistory.isFull())
+bool RentalSystem::returnEquipment(int id, ReturnRecord &result){
+    if(returnHistory.isFull()){
+        cout<<"[Error] Return history is full (max 50 records).\n";
+        return false;
+    }
+
+    if(!checkEquipmentExists(id))
     {
         return false;
     }
 
-    node *target = equipmentTree.search(equipmentTree.root, id);
-    if (target == nullptr || !target->item.isRented)
+    Equipment *t = equipmentTree.findEquipment(id);
+    Equipment *e = inventory.findById(id);
+    if(!t->isRented||!e->isRented)
     {
+        cout<<"[Error] Equipment with ID "<<id<<" is not rented, so it cannot be returned.\n";
         return false;
     }
 
-    string customer = target->item.rentedBy;
-    if (!equipmentTree.returnEquipment(id))
+    string customer = t->rentedBy;
+    int days = t->rentedDays;
+    double cost = t-> dailyRate*days;
 
-    {
-        return false;
-    }
-    if (!inventory.returnEquipment(id))
-    {
-        // rollback
-        equipmentTree.rentEquipment(id, customer);
-        return false;
-    }
-    result = {id, customer};
+    equipmentTree.returnEquipment(id);
+    inventory.returnEquipment(id);
+    t->rentedDays=0;
+    e->rentedDays=0;
+
+    result.equipmentId=id;
+    result.customerName=customer;
+    result.days=days;
+    result.totalCost=cost;
     returnHistory.push(result);
     return true;
 }
-// update it
-bool RentalSystem::undoLastReturn()
-{
+
+bool RentalSystem::undoLastReturn(){
     ReturnRecord last;
-    if (!returnHistory.pop(last))
-    {
+    if(!returnHistory.pop(last)){
+        cout<<"[Error] Nothing to undo. Return history is empty.\n";
         return false;
     }
 
-    node *target = equipmentTree.search(equipmentTree.root, last.equipmentId);
-    if (target == nullptr || target->item.isRented)
+    Equipment *t = equipmentTree.findEquipment(last.equipmentId);
+    Equipment *e = inventory.findById(last.equipmentId);
+
+    if(t==nullptr || e==nullptr)
     {
+        cout<<"[Error] Equipment with ID "<<last.equipmentId<<" no longer exists. The record was discarded.\n";
+        return false;
+    }
+
+    if(t->isRented||e->isRented){
+        cout<<"[Error] Equipment with ID "<<last.equipmentId
+        << " was rented again by someone else. cannot undo.\n";
         returnHistory.push(last);
         return false;
     }
 
-    if (!equipmentTree.rentEquipment(last.equipmentId, last.customerName))
-    {
-        returnHistory.push(last);
-        return false;
-    }
-    if (!inventory.rentEquipment(last.equipmentId, last.customerName))
-    {
-        equipmentTree.returnEquipment(last.equipmentId);
-        returnHistory.push(last);
-
-        return false;
-    }
+    equipmentTree.rentEquipment(last.equipmentId,last.customerName);
+    t->rentedDays=last.days;
+    e->rentedDays=last.days;
     return true;
 }
 
