@@ -26,6 +26,20 @@ bool RentalSystem::checkPositiveNumber(double value, const string &fieldName) co
     }
     return true;
 }
+bool RentalSystem::checkNotEmpty(const string &value,const string &fieldName) const{
+    if(value.empty()){
+        cout<<"[Error] "<<fieldName<<" cannot be empty.\n";
+        return false;
+    }
+    return true;
+}
+
+bool RentalSystem::checkEquipmentInfo(const string &name,const string &type,double rate) const{
+    return checkNotEmpty(name,"Name") &&
+           checkNotEmpty(type,"Type") &&
+           checkPositiveNumber(rate,"Daily rate");
+           
+}
 bool RentalSystem::checkEquipmentExists(int id)
 {
     if (inventory.findById(id) == nullptr || equipmentTree.findEquipment(id) == nullptr)
