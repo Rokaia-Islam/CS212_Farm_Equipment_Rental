@@ -144,24 +144,20 @@ double RentalSystem::calculateCost(int id, int days) const
 
 bool RentalSystem::submitRequest(const RentalRequest &req)
 {
-    if (req.requestId <= 0 || req.customerName.empty() || req.days < 1)
+    if(!checkPositiveInt(req.requestId,"Request ID")||
+       !checkNotEmpty(req.customerName,"Customer name")||
+       !checkPositiveInt(req.days,"Number of days")||
+       !checkEquipmentExists(req.equipmentId))
+       {
+        return false;
+       }
+
+    if (rentalQueue.contains(req.requestId))
     {
+        cout<<"[Error] Request ID "<<req.requestId<<" is already in the queue.\n";
         return false;
     }
-    if (inventory.findById(req.equipmentId) == nullptr)
-    {
-        return false;
-    }
-    // update it
-    Equipment *e = equipmentTree.findEquipment(req.equipmentId); // check if the req id not duplicate
-    if (e == nullptr || e->isRented)
-    {
-        return false;
-    }
-    if (rentalQueue.contains(req.equipmentId) || rentalQueue.contains(req.requestId))
-    {
-        return false;
-    }
+    
     rentalQueue.Enqueue(req);
     return true;
 }
