@@ -104,7 +104,7 @@ bool LinkedList::deleteById(int id)
     {
         return false;
     }
-        if (id <= 0)
+    if (id <= 0)
     {
         return false;
     }
@@ -261,4 +261,54 @@ int LinkedList::countRented() const
         current = current->next;
     }
     return Rented;
+}
+void LinkedList::displayAvailable() const
+{
+    Node *current = head;
+    bool Available = false;
+    while (current != nullptr)
+    {
+        if (current->data.isRented == false)
+        {
+            cout << "\n============= Available Equipment =============\n";
+            cout << "Equipment ID  :" << current->data.id << "\n"
+                 << "Name  :" << current->data.name << "\n"
+                 << "Type  :" << current->data.type << "\n"
+                 << "DailyRate  :" << fixed << setprecision(1) << current->data.dailyRate
+                 <<"==================================================\n";
+
+            Available = true;
+        }
+
+        current = current->next;
+        if (!Available)
+        {
+            cout << "No available equipment found .\n ";
+        }
+    }
+}
+void LinkedList::displayRented() const
+{
+      Node *current = head;
+    bool Rented = false;
+    while (current != nullptr)
+    {
+        if (current->data.isRented == true)
+        {
+            cout << "\n============= Rented Equipment =============\n";
+            cout << "Equipment ID  :" << current->data.id << "\n"
+                 << "Name  :" << current->data.name << "\n"
+                 << "Type  :" << current->data.type << "\n"
+                 << "Rented By  :" <<  current->data.rentedBy<<"\n"
+                 <<"==================================================\n";
+
+            Rented = true;
+        }
+
+        current = current->next;
+        if (!Rented)
+        {
+            cout << "No available equipment found .\n ";
+        }
+    }
 }

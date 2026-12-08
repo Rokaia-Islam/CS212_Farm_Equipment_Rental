@@ -217,68 +217,73 @@ bool RentalSystem::processNextRequest(RentalRequest &processed, double &cost)
 
 // update it
 
-bool RentalSystem::returnEquipment(int id, ReturnRecord &result){
-    if(returnHistory.isFull()){
-        cout<<"[Error] Return history is full (max 50 records).\n";
+bool RentalSystem::returnEquipment(int id, ReturnRecord &result)
+{
+    if (returnHistory.isFull())
+    {
+        cout << "[Error] Return history is full (max 50 records).\n";
         return false;
     }
 
-    if(!checkEquipmentExists(id))
+    if (!checkEquipmentExists(id))
     {
         return false;
     }
 
     Equipment *t = equipmentTree.findEquipment(id);
     Equipment *e = inventory.findById(id);
-    if(!t->isRented||!e->isRented)
+    if (!t->isRented || !e->isRented)
     {
-        cout<<"[Error] Equipment with ID "<<id<<" is not rented, so it cannot be returned.\n";
+        cout << "[Error] Equipment with ID " << id << " is not rented, so it cannot be returned.\n";
         return false;
     }
 
     string customer = t->rentedBy;
     int days = t->rentedDays;
-    double cost = t-> dailyRate*days;
+    double cost = t->dailyRate * days;
 
     equipmentTree.returnEquipment(id);
     inventory.returnEquipment(id);
-    t->rentedDays=0;
-    e->rentedDays=0;
+    t->rentedDays = 0;
+    e->rentedDays = 0;
 
-    result.equipmentId=id;
-    result.customerName=customer;
-    result.days=days;
-    result.totalCost=cost;
+    result.equipmentId = id;
+    result.customerName = customer;
+    result.days = days;
+    result.totalCost = cost;
     returnHistory.push(result);
     return true;
 }
 
-bool RentalSystem::undoLastReturn(){
+bool RentalSystem::undoLastReturn()
+{
     ReturnRecord last;
-    if(!returnHistory.pop(last)){
-        cout<<"[Error] Nothing to undo. Return history is empty.\n";
+    if (!returnHistory.pop(last))
+    {
+        cout << "[Error] Nothing to undo. Return history is empty.\n";
         return false;
     }
 
     Equipment *t = equipmentTree.findEquipment(last.equipmentId);
     Equipment *e = inventory.findById(last.equipmentId);
 
-    if(t==nullptr || e==nullptr)
+    if (t == nullptr || e == nullptr)
     {
-        cout<<"[Error] Equipment with ID "<<last.equipmentId<<" no longer exists. The record was discarded.\n";
+        cout << "[Error] Equipment with ID " << last.equipmentId << " no longer exists. The record was discarded.\n";
         return false;
     }
 
-    if(t->isRented||e->isRented){
-        cout<<"[Error] Equipment with ID "<<last.equipmentId
-        << " was rented again by someone else. cannot undo.\n";
+    if (t->isRented || e->isRented)
+    {
+        cout << "[Error] Equipment with ID " << last.equipmentId
+             << " was rented again by someone else. cannot undo.\n";
         returnHistory.push(last);
         return false;
     }
 
-    equipmentTree.rentEquipment(last.equipmentId,last.customerName);
-    t->rentedDays=last.days;
-    e->rentedDays=last.days;
+    equipmentTree.rentEquipment(last.equipmentId, last.customerName);
+    t->rentedDays = last.days;
+    e->rentedDays = last.days;
     return true;
 }
 
@@ -379,10 +384,21 @@ void RentalSystem::displaySummary() const
 }
 void RentalSystem::displayAvailable() const
 {
-        if (inventory.isEmpty())
+    if (inventory.isEmpty())
     {
-        cout << "Catalog is empty." << endl;
+        cout << "Inventory is empty." << endl;
         return;
     }
-    cout<<"Available Equipment : "<<inventory.countAvailable()<<"\n";
+    cout << "Available Equipment : " << inventory.countAvailable() << "\n";
+    inventory.displayAvailable();
+}
+void RentalSystem::displayRented() const
+{
+    if (inventory.isEmpty())
+    {
+        cout << "Inventory is empty." << endl;
+        return;
+    }
+    cout << "Rented Equipment : " << inventory.countRented() << "\n";
+    inventory.displayRented();
 }
