@@ -148,20 +148,20 @@ double RentalSystem::calculateCost(int id, int days) const
 
 bool RentalSystem::submitRequest(const RentalRequest &req)
 {
-    if(!checkPositiveInt(req.requestId,"Request ID")||
-       !checkNotEmpty(req.customerName,"Customer name")||
-       !checkPositiveInt(req.days,"Number of days")||
-       !checkEquipmentExists(req.equipmentId))
-       {
+    if (!checkPositiveInt(req.requestId, "Request ID") ||
+        !checkNotEmpty(req.customerName, "Customer name") ||
+        !checkPositiveInt(req.days, "Number of days") ||
+        !checkEquipmentExists(req.equipmentId))
+    {
         return false;
-       }
+    }
 
     if (rentalQueue.contains(req.requestId))
     {
-        cout<<"[Error] Request ID "<<req.requestId<<" is already in the queue.\n";
+        cout << "[Error] Request ID " << req.requestId << " is already in the queue.\n";
         return false;
     }
-    
+
     rentalQueue.Enqueue(req);
     return true;
 }
@@ -282,89 +282,107 @@ bool RentalSystem::undoLastReturn(){
     return true;
 }
 
-void RentalSystem::displayInorder() const{
+void RentalSystem::displayInorder() const
+{
 
-    if(equipmentTree.isempty()){
-        cout<<"Catalog is empty."<<endl;
+    if (equipmentTree.isempty())
+    {
+        cout << "Catalog is empty." << endl;
         return;
     }
 
-    cout<<"=== BST Inorder Traversal (Sorted by ID) ==="<<endl;
+    cout << "=== BST Inorder Traversal (Sorted by ID) ===" << endl;
     equipmentTree.inorder(equipmentTree.root);
 }
 
-void RentalSystem::displayPreorder() const{
-    if(equipmentTree.isempty()){
-        cout<<"Catalog is empty."<<endl;
+void RentalSystem::displayPreorder() const
+{
+    if (equipmentTree.isempty())
+    {
+        cout << "Catalog is empty." << endl;
         return;
     }
 
-    cout<<"=== BST Preorder Traversal (Root-First Order) ==="<<endl;
+    cout << "=== BST Preorder Traversal (Root-First Order) ===" << endl;
     equipmentTree.preorder(equipmentTree.root);
 }
 
-void RentalSystem::displayPendingRequest() const{
-    if(rentalQueue.isEmpty()){
-        cout<<"No pending rental requests."<<endl;
+void RentalSystem::displayPendingRequest() const
+{
+    if (rentalQueue.isEmpty())
+    {
+        cout << "No pending rental requests." << endl;
         return;
     }
 
-    cout<<"=== Pending Rental Requests (Total: "<<rentalQueue.size()<<") ==="<<endl;
+    cout << "=== Pending Rental Requests (Total: " << rentalQueue.size() << ") ===" << endl;
 
     RentalRequest nextReq;
-    if(rentalQueue.Front(nextReq)){
-        cout<<"[Next in line] Request #"<< nextReq.requestId
-            <<" | Customer: "<<nextReq.customerName
-            <<" | Equipment ID: "<<nextReq.equipmentId
-            <<" | Days: "<<nextReq.days<<"\n\n"; 
+    if (rentalQueue.Front(nextReq))
+    {
+        cout << "[Next in line] Request #" << nextReq.requestId
+             << " | Customer: " << nextReq.customerName
+             << " | Equipment ID: " << nextReq.equipmentId
+             << " | Days: " << nextReq.days << "\n\n";
     }
 
     rentalQueue.Display();
-
 }
 
-void RentalSystem::displayReturnHistory() const{
-    if(returnHistory.isEmpty()){
-        cout<<"Return history is empty."<<endl;
+void RentalSystem::displayReturnHistory() const
+{
+    if (returnHistory.isEmpty())
+    {
+        cout << "Return history is empty." << endl;
         return;
     }
 
-    cout<<"=== Return History (Total: "<<returnHistory.size()<<") ===\n"<<endl;
+    cout << "=== Return History (Total: " << returnHistory.size() << ") ===\n"
+         << endl;
 
     ReturnRecord latest;
-    if(returnHistory.peek(latest)){
-        cout<<"[Most Recent Return] Equipment ID: "<<latest.equipmentId
-            <<" | Customer: "<<latest.customerName<<
-              " | Days: "<<latest.days<<
-              " |Total: $"<<latest.totalCost<<"\n\n";
-
+    if (returnHistory.peek(latest))
+    {
+        cout << "[Most Recent Return] Equipment ID: " << latest.equipmentId
+             << " | Customer: " << latest.customerName << " | Days: " << latest.days << " |Total: $" << latest.totalCost << "\n\n";
     }
 
     returnHistory.display();
 }
 
-void RentalSystem::displaySummary() const{
+void RentalSystem::displaySummary() const
+{
 
     cout << "================ SYSTEM SUMMARY ================\n";
 
-    //bst
-    cout<<"BST Catalog :"<<equipmentTree.countNodes(equipmentTree.root)<<" items";
-    if(equipmentTree.isempty()){
-        cout<<" (Empty)";
+    // bst
+    cout << "BST Catalog :" << equipmentTree.countNodes(equipmentTree.root) << " items";
+    if (equipmentTree.isempty())
+    {
+        cout << " (Empty)";
     }
     else
-    cout<<" (Height: "<<equipmentTree.height(equipmentTree.root)<<")";
-    cout<<"\n";
+        cout << " (Height: " << equipmentTree.height(equipmentTree.root) << ")";
+    cout << "\n";
 
-    //list
-    cout<<"Linked List : "<<inventory.size()<<" items"
-        <<(inventory.isEmpty()? " (Empty)" : "")<<"\n";
-    
-    cout<<"Pending Queue : "<<rentalQueue.size()<<" requests"
-        <<(rentalQueue.isEmpty()? " (Empty)" : "")<<"\n";
-    
-    cout<<"Return Stack : "<< returnHistory.size()<<" records"
-        <<(returnHistory.isEmpty()? " (Empty)" : "")<<"\n";
+    // list
+    cout << "Linked List : " << inventory.size() << " items"
+         << (inventory.isEmpty() ? " (Empty)" : "") << "\n";
 
-    cout<<"==================================================\n";        
+    cout << "Pending Queue : " << rentalQueue.size() << " requests"
+         << (rentalQueue.isEmpty() ? " (Empty)" : "") << "\n";
+
+    cout << "Return Stack : " << returnHistory.size() << " records"
+         << (returnHistory.isEmpty() ? " (Empty)" : "") << "\n";
+
+    cout << "==================================================\n";
+}
+void RentalSystem::displayAvailable() const
+{
+        if (inventory.isEmpty())
+    {
+        cout << "Catalog is empty." << endl;
+        return;
+    }
+    cout<<"Available Equipment : "<<inventory.countAvailable()<<"\n";
 }
