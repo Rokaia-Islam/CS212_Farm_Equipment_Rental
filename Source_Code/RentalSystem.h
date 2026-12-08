@@ -43,7 +43,8 @@ private:
     void displayRented() const;
     void displayPendingRequest() const;
     void displayReturnHistory() const;
-    void displayTreeTraversals() const;
+    void displayInorder() const;
+    void displayPreorder() const;
     void displaySummary() const;
 };
 
