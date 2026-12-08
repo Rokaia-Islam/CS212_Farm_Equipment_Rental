@@ -11,13 +11,13 @@ int readInt(const string &prompt)
     while(true){
         cout<<prompt;
         if(cin>>value){
-            cin.ignore(numeric_limits<streamsize>::max(), '/n');
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
             return value;
         }
         if(cin.eof())exit(0);
         cout<<"[Error] please enter a whole number.\n";
         cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '/n');
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
     }
 
 }
@@ -27,13 +27,13 @@ double readDouble(const string &prompt){
         while(true){
         cout<<prompt;
         if(cin>>value){
-            cin.ignore(numeric_limits<streamsize>::max(), '/n');
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
             return value;
         }
         if(cin.eof())exit(0);
         cout<<"[Error] please enter number.\n";
         cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '/n');
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
     }
 }
 
