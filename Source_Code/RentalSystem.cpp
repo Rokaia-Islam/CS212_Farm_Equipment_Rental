@@ -277,11 +277,89 @@ bool RentalSystem::undoLastReturn()
     return true;
 }
 
-void RentalSystem::displayReturnHistory() const
-{
+void RentalSystem::displayInorder() const{
+
+    if(equipmentTree.isempty()){
+        cout<<"Catalog is empty."<<endl;
+        return;
+    }
+
+    cout<<"=== BST Inorder Traversal (Sorted by ID) ==="<<endl;
+    equipmentTree.inorder(equipmentTree.root);
+}
+
+void RentalSystem::displayPreorder() const{
+    if(equipmentTree.isempty()){
+        cout<<"Catalog is empty."<<endl;
+        return;
+    }
+
+    cout<<"=== BST Preorder Traversal (Root-First Order) ==="<<endl;
+    equipmentTree.preorder(equipmentTree.root);
+}
+
+void RentalSystem::displayPendingRequest() const{
+    if(rentalQueue.isEmpty()){
+        cout<<"No pending rental requests."<<endl;
+        return;
+    }
+
+    cout<<"=== Pending Rental Requests (Total: "<<rentalQueue.size()<<") ==="<<endl;
+
+    RentalRequest nextReq;
+    if(rentalQueue.Front(nextReq)){
+        cout<<"[Next in line] Request #"<< nextReq.requestId
+            <<" | Customer: "<<nextReq.customerName
+            <<" | Equipment ID: "<<nextReq.equipmentId
+            <<" | Days: "<<nextReq.days<<"\n\n"; 
+    }
+
+    rentalQueue.Display();
+
+}
+
+void RentalSystem::displayReturnHistory() const{
+    if(returnHistory.isEmpty()){
+        cout<<"Return history is empty."<<endl;
+        return;
+    }
+
+    cout<<"=== Return History (Total: "<<returnHistory.size()<<") ===\n"<<endl;
+
+    ReturnRecord latest;
+    if(returnHistory.peek(latest)){
+        cout<<"[Most Recent Return] Equipment ID: "<<latest.equipmentId
+            <<" | Customer: "<<latest.customerName<<
+              " | Days: "<<latest.days<<
+              " |Total: $"<<latest.totalCost<<"\n\n";
+
+    }
+
     returnHistory.display();
 }
-void RentalSystem::displayPendingRequest() const
-{
-    rentalQueue.Display();
+
+void RentalSystem::displaySummary() const{
+
+    cout << "================ SYSTEM SUMMARY ================\n";
+
+    //bst
+    cout<<"BST Catalog :"<<equipmentTree.countNodes(equipmentTree.root)<<" items";
+    if(equipmentTree.isempty()){
+        cout<<" (Empty)";
+    }
+    else
+    cout<<" (Height: "<<equipmentTree.height(equipmentTree.root)<<")";
+    cout<<"\n";
+
+    //list
+    cout<<"Linked List : "<<inventory.size()<<" items"
+        <<(inventory.isEmpty()? " (Empty)" : "")<<"\n";
+    
+    cout<<"Pending Queue : "<<rentalQueue.size()<<" requests"
+        <<(rentalQueue.isEmpty()? " (Empty)" : "")<<"\n";
+    
+    cout<<"Return Stack : "<< returnHistory.size()<<" records"
+        <<(returnHistory.isEmpty()? " (Empty)" : "")<<"\n";
+
+    cout<<"==================================================\n";        
 }
