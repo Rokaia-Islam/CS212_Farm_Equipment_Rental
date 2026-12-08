@@ -8,16 +8,66 @@
 #include "RentalSystem.h"
 using namespace std;
 
-bool RentalSystem::addEquipment(const Equipment &e)
+bool RentalSystem::checkPositiveInt(int value, const string &fieldName) const
+{
+    if (value <= 0)
+    {
+        cout << "[Error]" << fieldName << "must be greater then 0 \n";
+        return false;
+    }
+    return true;
+}
+bool RentalSystem::checkPositiveNumber(double value, const string &fieldName) const
+{
+    if (value <= 0)
+    {
+        cout << "[Error]" << fieldName << "must be greater then 0 \n";
+        return false;
+    }
+    return true;
+}
+bool RentalSystem::checkEquipmentExists(int id)
+{
+    if (inventory.findById(id) == nullptr || equipmentTree.findEquipment(id) == nullptr)
+    {
+        cout << "[Error] Equipment with ID" << id << "was not found \n";
+
+        return false;
+    }
+    return true;
+}
+bool RentalSystem::addEquipment(const Equipment &input)
 
 {
     // add to linkedlist
-    if (!inventory.addEquipment(e))
+    if (!checkPositiveInt(input.id,"ID")||!checkEquipmentInfo(input.name,input.type,input.dailyRate))
     {
         return false;
     }
+    if (input.name.empty())
+    {
+        cout << "[Error] Name cannot be empty \n";
+    }
+    if (input.type.empty())
+    {
+        cout << "[Error] Type cannot be Empty \n";
+    }
+    if (input.type.empty())
+    {
+        cout << "[Error] Type cannot be Empty \n";
+    }
+    if (input.dailyRate <= 0)
+    {
+        cout << "[Error] DailyRate must be greater then 0 \n";
+    }
+    if (!inventory.findById(input.id) || equipmentTree.findEquipment(input.id))
+    {
+        cout << "[Error] ID must be greater then 0 \n";
+
+        return false;
+    }
     // add to BST
-    if (!equipmentTree.insertEquipment(e))
+    if (!equipmentTree.insertEquipment(input))
     {
         inventory.deleteById(e.id);
         return false;

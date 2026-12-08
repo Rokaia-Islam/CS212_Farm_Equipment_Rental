@@ -17,6 +17,10 @@ private:
     Queue rentalQueue;
     ReturnStack returnHistory;
  public:
+ bool checkPositiveInt(int value,const string &fieldName)const;
+  bool checkPositiveNumber(double value,const string &fieldName)const;
+  bool  checkEquipmentExists(int id);
+
     // Catalog(always change BOTH list and tree)
     bool addEquipment(const Equipment &e);
     bool updateEquipment(int id,const string &newName, const string &newType,double newRate );
