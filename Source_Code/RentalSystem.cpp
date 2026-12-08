@@ -90,16 +90,16 @@ bool RentalSystem::addEquipment(const Equipment &input)
 }
 bool RentalSystem::deleteEquipment(int id)
 {
-    Equipment *foundList = inventory.findById(id);
-    Equipment *foundTree = equipmentTree.findEquipment(id);
-    // Check if equipment exists in LinkedList and BST
-    if (foundList == nullptr || foundTree == nullptr)
-    {
+    if(!checkEquipmentExists(id)|| !checkPositiveInt(id ,"ID")){
         return false;
     }
+    Equipment *foundList = inventory.findById(id);
+    Equipment *foundTree =equipmentTree.findEquipment(id);
+   
     // check if equipment is rented
-    if (foundList->isRented || foundTree->isRented)
+    if (foundList->isRented||foundTree->isRented)
     {
+        cout<<"[Error] Equipment with ID:"<<id<<" is currently rented and cannot be deleted.\n";
         return false;
     }
 
@@ -107,26 +107,29 @@ bool RentalSystem::deleteEquipment(int id)
 
     if (!inventory.deleteById(id))
     {
+        cout<<"[Error] Could not delete equipment from linked list.\n";
         return false;
     }
     // Delete from BST
     if (!equipmentTree.removeEquipment(id))
     {
-
+        cout<<"[Error] Could not delete equipment from BST. Restoring list.\n";
         inventory.addEquipment(backup);
         return false;
     }
     return true;
 }
-bool RentalSystem::updateEquipment(int id, const string &newName, const string &newType, double newRate)
-{
 
-    if (!equipmentTree.updateEquipment(id, newName, newType, newRate))
-    {
+bool RentalSystem::updateEquipment(int id,const string &newName, const string &newType,double newRate ){
+
+    if(!checkPositiveInt(id,"ID") ||!checkEquipmentInfo(newName,newType,newRate)||!checkEquipmentExists(id)){
         return false;
-    }
+    }    
 
-    return inventory.updateEquipment(id, newName, newType, newRate);
+    equipmentTree.updateEquipment(id,newName,newType,newRate);
+    inventory.updateEquipment(id,newName,newType,newRate);
+    return true;
+
 }
 
 double RentalSystem::calculateCost(int id, int days) const
