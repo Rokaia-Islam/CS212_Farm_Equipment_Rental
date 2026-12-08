@@ -22,20 +22,21 @@ public:
     LinkedList();
     ~LinkedList();
 
-    bool addEquipment(const Equipment &e); // false if the ID already exists
+    bool addEquipment(const Equipment &e);
     bool deleteById(int id);
-    // false if not found
     Equipment *findById(int id);
-    // pointer, or nullptr
-    void displayEquipment() const; // prints all equipment as a table
-    bool updateEquipment(int id, const Equipment &e);
-
-    bool isEmpty() const; // check if list is empty
+    void displayEquipment() const;
+    bool updateEquipment(int id,
+                         const std::string &newName,
+                         const std::string &newType,
+                         double newRate);
+    bool isEmpty() const;
     int size() const;
-
     int copytoArray(Equipment arr[], int maxSize) const; // returns number copied
     bool rentEquipment(int id, const std::string &customerName);
     bool returnEquipment(int id);
+    int countAvailable() const;
+    int countRented() const;
 };
 
 #endif
