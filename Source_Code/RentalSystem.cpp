@@ -87,16 +87,17 @@ bool RentalSystem::addEquipment(const Equipment &input)
 }
 bool RentalSystem::deleteEquipment(int id)
 {
-    if(!checkEquipmentExists(id)|| !checkPositiveInt(id ,"ID")){
+    if (!checkEquipmentExists(id) || !checkPositiveInt(id, "ID"))
+    {
         return false;
     }
     Equipment *foundList = inventory.findById(id);
-    Equipment *foundTree =equipmentTree.findEquipment(id);
-   
+    Equipment *foundTree = equipmentTree.findEquipment(id);
+
     // check if equipment is rented
-    if (foundList->isRented||foundTree->isRented)
+    if (foundList->isRented || foundTree->isRented)
     {
-        cout<<"[Error] Equipment with ID:"<<id<<" is currently rented and cannot be deleted.\n";
+        cout << "[Error] Equipment with ID:" << id << " is currently rented and cannot be deleted.\n";
         return false;
     }
 
@@ -104,29 +105,30 @@ bool RentalSystem::deleteEquipment(int id)
 
     if (!inventory.deleteById(id))
     {
-        cout<<"[Error] Could not delete equipment from linked list.\n";
+        cout << "[Error] Could not delete equipment from linked list.\n";
         return false;
     }
     // Delete from BST
     if (!equipmentTree.removeEquipment(id))
     {
-        cout<<"[Error] Could not delete equipment from BST. Restoring list.\n";
+        cout << "[Error] Could not delete equipment from BST. Restoring list.\n";
         inventory.addEquipment(backup);
         return false;
     }
     return true;
 }
 
-bool RentalSystem::updateEquipment(int id,const string &newName, const string &newType,double newRate ){
+bool RentalSystem::updateEquipment(int id, const string &newName, const string &newType, double newRate)
+{
 
-    if(!checkPositiveInt(id,"ID") ||!checkEquipmentInfo(newName,newType,newRate)||!checkEquipmentExists(id)){
+    if (!checkPositiveInt(id, "ID") || !checkEquipmentInfo(newName, newType, newRate) || !checkEquipmentExists(id))
+    {
         return false;
-    }    
+    }
 
-    equipmentTree.updateEquipment(id,newName,newType,newRate);
-    inventory.updateEquipment(id,newName,newType,newRate);
+    equipmentTree.updateEquipment(id, newName, newType, newRate);
+    inventory.updateEquipment(id, newName, newType, newRate);
     return true;
-
 }
 
 double RentalSystem::calculateCost(int id, int days) const
@@ -170,31 +172,44 @@ bool RentalSystem::processNextRequest(RentalRequest &processed, double &cost)
     {
         return false;
     }
-    Equipment *e = inventory.findById(next.equipmentId);
+    Equipment *listEquipment = inventory.findById(next.equipmentId);
     Equipment *treeEquipment = equipmentTree.findEquipment(next.equipmentId);
-    if (e == nullptr && treeEquipment == nullptr)
+    if (listEquipment == nullptr && treeEquipment == nullptr)
     {
+        cout << "[Error] Equipment with ID:" << next.equipmentId << "nolonger exists\n"
+             << "Request #" << next.equipmentId << "we removed from the Queue \n";
         rentalQueue.Dequeue(processed);
         return false;
     }
-    if (e == nullptr || treeEquipment == nullptr)
+    if (listEquipment == nullptr || treeEquipment == nullptr)
     {
+        cout << "[Error]  Linkedlist and Bst do not match for equipment:" << next.equipmentId << ".\n";
         return false;
     }
-    if (e->isRented || treeEquipment->isRented)
+    if (listEquipment->isRented || treeEquipment->isRented)
     {
+
+        cout << "[Error] Equipment with ID:" << next.equipmentId << "is already rented\n"
+             << "Request #" << next.equipmentId << "must wait . \n";
+
         return false;
     }
     if (!inventory.rentEquipment(next.equipmentId, next.customerName))
     {
+        cout << "[Error] Could not rent equipment in the Linkedlist . \n";
 
         return false;
     }
     if (!equipmentTree.rentEquipment(next.equipmentId, next.customerName))
     {
+        cout << "[Error] Could not add equipment to BST . Undoing list rent \n";
         inventory.returnEquipment(next.equipmentId);
         return false;
     }
+
+    listEquipment->isRented = next.days;
+    treeEquipment->isRented = next.days;
+
     cost = calculateCost(next.equipmentId, next.days);
     rentalQueue.Dequeue(processed);
     return true;
