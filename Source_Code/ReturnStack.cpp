@@ -17,8 +17,7 @@ bool ReturnStack::push(const ReturnRecord& newRecord) {
 	returns[++top] = newRecord;
 	return true;
 }
-bool ReturnStack::pop(ReturnRecord&
-	removedRecord) {
+bool ReturnStack::pop(ReturnRecord& removedRecord) {
 	if (isEmpty())
 		return false;
 	removedRecord = returns[top--];
@@ -36,11 +35,11 @@ void ReturnStack::display() const {
 		return;
 	}
 	for (int i = top; i >= 0; i--) {
-		cout << "Equipment ID: " <<
-			returns[i].equipmentId << endl;
-		cout << "Customer Name: " <<
-			returns[i].customerName << endl;
-		cout << "_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n";
+		cout << "Equipment ID: " <<returns[i].equipmentId 
+			<<" | Customer Name: " <<returns[i].customerName 
+			<<" | Days: "<<returns[i].days
+			<<" | Total: $"<<returns[i].totalCost
+			<<endl;
 	}
 
 }
