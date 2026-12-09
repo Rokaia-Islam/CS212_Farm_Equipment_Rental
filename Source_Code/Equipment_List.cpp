@@ -276,7 +276,7 @@ void LinkedList::displayAvailable() const
             cout << "Equipment ID  :" << current->data.id << "\n"
                  << "Name  :" << current->data.name << "\n"
                  << "Type  :" << current->data.type << "\n"
-                 << "DailyRate  :" << fixed << setprecision(1) << current->data.dailyRate
+                 << "DailyRate  :" << fixed << setprecision(1) << current->data.dailyRate<<"\n"
                  << "==================================================\n";
 
             Available = true;
@@ -312,6 +312,6 @@ void LinkedList::displayRented() const
     }
     if (!Rented)
     {
-        cout << "No available equipment found .\n ";
+        cout << "No rented equipment found .\n ";
     }
 }
