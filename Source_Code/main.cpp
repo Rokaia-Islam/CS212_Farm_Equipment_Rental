@@ -110,7 +110,7 @@ void  runMainMenu(RentalSystem &rs){
             <<"10.Display options...\n"
             <<"0.Exit\n";
         choice= readInt("Enter your choice: ");
-
+       cout<<"--------------------------------------------------------\n";
         switch(choice){
             case 1:{
                 Equipment e{};
