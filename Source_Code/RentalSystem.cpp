@@ -324,16 +324,6 @@ void RentalSystem::displayPendingRequest() const
     }
 
     cout << "=== Pending Rental Requests (Total: " << rentalQueue.size() << ") ===" << endl;
-
-    RentalRequest nextReq;
-    if (rentalQueue.Front(nextReq))
-    {
-        cout << "[Next in line] Request #" << nextReq.requestId
-             << " | Customer: " << nextReq.customerName
-             << " | Equipment ID: " << nextReq.equipmentId
-             << " | Days: " << nextReq.days << "\n\n";
-    }
-
     rentalQueue.Display();
 }
 

@@ -56,15 +56,19 @@ int Queue::size()const {
 }
 void Queue::Display()const {
 	struct reqNode* temp = front;
-	if (front== NULL) {
+	if (front == NULL) {
 		cout << "Queue is empty" << endl;
 		return;
 	}
-	cout << "Queue elemnts are:" << endl;
+	int position=1;
 	while (temp != NULL) {
-		cout << temp->data.requestId << "|" << temp->data.customerName << "|" << temp->data.equipmentId << "|" << temp->data.days << endl;
+		cout << "[Next in line] Request #" << temp->data.requestId
+             << " | Customer: " << temp->data.customerName
+             << " | Equipment ID: " <<temp->data.equipmentId
+             << " | Days: " << temp->data.days << "\n\n";
 		temp = temp->next;
-	}
+		position++;
+    }
 }
 bool Queue::contains(int id) const {
 	struct reqNode* temp = front;
