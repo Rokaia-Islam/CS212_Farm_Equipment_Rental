@@ -419,7 +419,7 @@ if(found == nullptr)
     return false;
 }
 
-cout<<"\n ----Equipment Found---- \n";
+cout<<"\n ====Equipment Found==== \n";
 equipmentTree.printEquipment(found->item);
 return true;
 }
@@ -443,7 +443,7 @@ int copied= inventory.copytoArray(arr,total);
 string targetType= toLower(type);
 int matches =0;
 
-cout<<"\n ----Equipment Matching Type: "<<type<<" ----\n";
+cout<<"\n ====Equipment Matching Type: "<<type<<" ====\n";
 for(int i=0; i<copied; i++)
 {
     if(toLower(arr[i].type)== targetType)
@@ -492,7 +492,7 @@ for(int i=0; i<copied-1; i++)
         break;
     }
 }
-cout<<"\n ----Equipment Sorted by Daily Rate Ascendingly---- \n";
+cout<<"\n ====Equipment Sorted by Daily Rate Ascendingly==== \n";
 for(int i=0; i<copied; i++){
     equipmentTree.printEquipment(arr[i]);
 }
