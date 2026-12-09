@@ -1,5 +1,6 @@
 #include <iostream>
 #include <string>
+#include <cctype>
 #include "Records.h"
 #include "BST.h"
 #include "Equipment_List.h"
@@ -396,8 +397,105 @@ void RentalSystem::displayRented() const
     cout << "Rented Equipment : " << inventory.countRented() << "\n";
     inventory.displayRented();
 }
-//temporary
-bool RentalSystem::searchByid(int id) const {return false;}
-int RentalSystem::searchBytype(const string &type) const { return 0;}
-void RentalSystem::displaySortedByRate() const {}
+
+//searching and sorting part
+string toLower(string s){
+    for(int i=0; i<s.length(); i++){
+        s[i]= tolower(s[i]);
+    }
+    return s;
+}
+
+bool RentalSystem::searchByid(int id) const
+{
+    if(!checkPositiveInt(id, "ID"))
+    {
+        return false;
+    }
+node *found = equipmentTree.search(equipmentTree.root, id);
+if(found == nullptr)
+{
+    cout<<"Equipment with ID "<<id<<" not found.\n";
+    return false;
+}
+
+cout<<"\n ----Equipment Found---- \n";
+equipmentTree.printEquipment(found->item);
+return true;
+}
+
+int RentalSystem::searchBytype(const string &type) const
+{
+    if(!checkNotEmpty(type, "Type"))
+    {
+        return 0;
+    }
+int total = inventory.size();
+if(total ==0)
+{
+    cout<<"Catalog is empty. \n";
+    return 0;
+}
+
+Equipment *arr = new Equipment[total];
+int copied= inventory.copytoArray(arr,total);
+
+string targetType= toLower(type);
+int matches =0;
+
+cout<<"\n ----Equipment Matching Type: "<<type<<" ----\n";
+for(int i=0; i<copied; i++)
+{
+    if(toLower(arr[i].type)== targetType)
+    {
+        equipmentTree.printEquipment(arr[i]);
+        matches++;
+    }
+}
+
+if(matches==0)
+{
+    cout<<"No Equipment found of type \""<<type<<"\".\n";
+}
+
+delete[] arr;
+return matches;
+}
+
+
+void RentalSystem::displaySortedByRate() const
+{
+    int total= inventory.size();
+    if(total==0)
+    {
+        cout<<"Catalaog is Empty.\n";
+        return;
+    }
+Equipment *arr= new Equipment[total];
+int copied= inventory.copytoArray(arr,total);
+
+for(int i=0; i<copied-1; i++)
+{
+    bool swapped= false;
+    for(int j= 0; j<copied-i-1; j++)
+    {
+        if(arr[j].dailyRate > arr[j+1].dailyRate)
+        {
+            Equipment temp= arr[j];
+            arr[j]= arr[j+1];
+            arr[j+1]= temp;
+            swapped= true;
+        }
+    }
+    if(!swapped)
+    {
+        break;
+    }
+}
+cout<<"\n ----Equipment Sorted by Daily Rate Ascendingly---- \n";
+for(int i=0; i<copied; i++){
+    equipmentTree.printEquipment(arr[i]);
+}
+delete[] arr;
+}
 
