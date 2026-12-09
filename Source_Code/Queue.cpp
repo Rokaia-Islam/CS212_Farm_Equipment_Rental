@@ -60,8 +60,8 @@ void Queue::Display()const {
 		cout << "Queue is empty" << endl;
 		return;
 	}
-	while (temp != NULL) {
 	int position=1;
+	while (temp != NULL) {
 		cout <<position<< ". Request #" << temp->data.requestId
              << " | Customer: " << temp->data.customerName
              << " | Equipment ID: " <<temp->data.equipmentId
