@@ -468,7 +468,7 @@ void RentalSystem::displaySortedByRate() const
     int total= inventory.size();
     if(total==0)
     {
-        cout<<"Catalaog is Empty.\n";
+        cout<<"Catalog is Empty.\n";
         return;
     }
 Equipment *arr= new Equipment[total];
