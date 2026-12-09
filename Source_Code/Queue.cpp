@@ -62,7 +62,8 @@ void Queue::Display()const {
 	}
 	int position=1;
 	while (temp != NULL) {
-		cout << "[Next in line] Request #" << temp->data.requestId
+	int position=1;
+		cout <<position<< ". Request #" << temp->data.requestId
              << " | Customer: " << temp->data.customerName
              << " | Equipment ID: " <<temp->data.equipmentId
              << " | Days: " << temp->data.days << "\n\n";
