@@ -60,7 +60,6 @@ void Queue::Display()const {
 		cout << "Queue is empty" << endl;
 		return;
 	}
-	int position=1;
 	while (temp != NULL) {
 	int position=1;
 		cout <<position<< ". Request #" << temp->data.requestId
