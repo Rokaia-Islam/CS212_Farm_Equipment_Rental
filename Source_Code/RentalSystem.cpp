@@ -12,7 +12,7 @@ bool RentalSystem::checkPositiveInt(int value, const string &fieldName) const
 {
     if (value <= 0)
     {
-        cout << "[Error]" << fieldName << "must be greater then 0 \n";
+        cout << "[Error] " << fieldName << " must be greater than 0 \n";
         return false;
     }
     return true;
@@ -21,7 +21,7 @@ bool RentalSystem::checkPositiveNumber(double value, const string &fieldName) co
 {
     if (value <= 0)
     {
-        cout << "[Error]" << fieldName << "must be greater then 0 \n";
+        cout << "[Error] " << fieldName << " must be greater than 0 \n";
         return false;
     }
     return true;
@@ -46,7 +46,7 @@ bool RentalSystem::checkEquipmentExists(int id)
 {
     if (inventory.findById(id) == nullptr || equipmentTree.findEquipment(id) == nullptr)
     {
-        cout << "[Error] Equipment with ID" << id << "was not found \n";
+        cout << "[Error] Equipment with ID " << id << " was not found \n";
 
         return false;
     }
@@ -63,7 +63,7 @@ bool RentalSystem::addEquipment(const Equipment &input)
 
     if (inventory.findById(input.id) != nullptr || equipmentTree.findEquipment(input.id) != nullptr)
     {
-        cout << "[Error] Equipment with ID" << input.id << "already exists \n";
+        cout << "[Error] Equipment with ID " << input.id << " already exists \n";
         return false;
     }
     Equipment e = input;
@@ -87,7 +87,7 @@ bool RentalSystem::addEquipment(const Equipment &input)
 }
 bool RentalSystem::deleteEquipment(int id)
 {
-    if (!checkEquipmentExists(id) || !checkPositiveInt(id, "ID"))
+    if (!checkPositiveInt(id, "ID") || !checkEquipmentExists(id))
     {
         return false;
     }
@@ -136,7 +136,7 @@ double RentalSystem::calculateCost(int id, int days) const
     Equipment *e = equipmentTree.findEquipment(id);
     if (e == nullptr)
     {
-        cout << "[Error] Could not add equipment to BST . Undoing list insert \n";
+        cout << "[Error] Equipment with ID "<<id<<" was not found.\n";
         return -1;
     }
     if (days < 1)
@@ -176,8 +176,8 @@ bool RentalSystem::processNextRequest(RentalRequest &processed, double &cost)
     Equipment *treeEquipment = equipmentTree.findEquipment(next.equipmentId);
     if (listEquipment == nullptr && treeEquipment == nullptr)
     {
-        cout << "[Error] Equipment with ID:" << next.equipmentId << "nolonger exists\n"
-             << "Request #" << next.requestId << "we removed from the Queue \n";
+        cout << "[Error] Equipment with ID: " << next.equipmentId << " no longer exists.\n"
+             << "Request #" << next.requestId << " was removed from the queue \n";
         rentalQueue.Dequeue(processed);
         return false;
     }
@@ -189,8 +189,8 @@ bool RentalSystem::processNextRequest(RentalRequest &processed, double &cost)
     if (listEquipment->isRented || treeEquipment->isRented)
     {
 
-        cout << "[Error] Equipment with ID:" << next.equipmentId << "is already rented\n"
-             << "Request #" << next.requestId << "must wait . \n";
+        cout << "[Error] Equipment with ID: " << next.equipmentId << " is already rented\n"
+             << "Request #" << next.requestId << " must wait . \n";
 
         return false;
     }
@@ -202,7 +202,7 @@ bool RentalSystem::processNextRequest(RentalRequest &processed, double &cost)
     }
     if (!equipmentTree.rentEquipment(next.equipmentId, next.customerName))
     {
-        cout << "[Error] Could not add equipment to BST . Undoing list rent \n";
+        cout << "[Error] Could not rent equipment to BST . Undoing list rent \n";
         inventory.returnEquipment(next.equipmentId);
         return false;
     }
@@ -346,14 +346,6 @@ void RentalSystem::displayReturnHistory() const
 
     cout << "=== Return History (Total: " << returnHistory.size() << ") ===\n"
          << endl;
-
-    ReturnRecord latest;
-    if (returnHistory.peek(latest))
-    {
-        cout << "[Most Recent Return] Equipment ID: " << latest.equipmentId
-             << " | Customer: " << latest.customerName << " | Days: " << latest.days << " |Total: $" << latest.totalCost << "\n\n";
-    }
-
     returnHistory.display();
 }
 
@@ -404,3 +396,8 @@ void RentalSystem::displayRented() const
     cout << "Rented Equipment : " << inventory.countRented() << "\n";
     inventory.displayRented();
 }
+//temporary
+bool RentalSystem::searchByid(int id) const {return false;}
+int RentalSystem::searchBytype(const string &type) const { return 0;}
+void RentalSystem::displaySortedByRate() const {}
+
