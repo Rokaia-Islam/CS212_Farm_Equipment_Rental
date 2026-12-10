@@ -67,6 +67,8 @@ void runDisplayMenu(RentalSystem &rs)
                 "0. Back to main menu\n";
 
         choice = readInt("Enter your choice: ");
+                cout << "--------------------------------------------------------\n";
+
         switch (choice)
         {
         case 1:
