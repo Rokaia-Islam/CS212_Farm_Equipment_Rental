@@ -62,7 +62,7 @@ void runDisplayMenu(RentalSystem &rs)
                 "2. Available equipment     6. BST inorder\n"
                 "3. Rented equipment        7. BST preorder\n"
                 "4. Pending requests        8. System summary \n"
-                "9.Inventory  \n"
+                "9. Inventory  \n"
 
                 "0. Back to main menu\n";
 
