@@ -171,6 +171,7 @@ bool RentalSystem::processNextRequest(RentalRequest &processed, double &cost)
     RentalRequest next;
     if (!rentalQueue.Front(next))
     {
+        cout<<"[Error] There are no pending requests.\n";
         return false;
     }
     Equipment *listEquipment = inventory.findById(next.equipmentId);
