@@ -393,7 +393,7 @@ std::string toLower(std::string s)
 {
     for (std::size_t i = 0; i < s.length(); i++)
     {
-       std::tolower(static_cast<unsigned char>(s[i]));
+        std::tolower(static_cast<unsigned char>(s[i]));
     }
     return s;
 }
@@ -491,5 +491,7 @@ void RentalSystem::displaySortedByRate() const
     delete[] arr;
 }
 
-
-
+void RentalSystem::displayInventory() const
+{ 
+    inventory.displayEquipment();
+}

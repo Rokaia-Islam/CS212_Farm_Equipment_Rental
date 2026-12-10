@@ -16,16 +16,17 @@ private:
     BST equipmentTree;
     Queue rentalQueue;
     ReturnStack returnHistory;
- public:
-   bool checkPositiveInt(int value,const string &fieldName)const;
-   bool checkPositiveNumber(double value,const string &fieldName)const;
-   bool checkNotEmpty(const string &value,const string &fieldName) const;
-   bool checkEquipmentInfo(const string &name,const string &type,double rate) const;
-   bool  checkEquipmentExists(int id);
+
+public:
+    bool checkPositiveInt(int value, const string &fieldName) const;
+    bool checkPositiveNumber(double value, const string &fieldName) const;
+    bool checkNotEmpty(const string &value, const string &fieldName) const;
+    bool checkEquipmentInfo(const string &name, const string &type, double rate) const;
+    bool checkEquipmentExists(int id);
 
     // Catalog(always change BOTH list and tree)
     bool addEquipment(const Equipment &e);
-    bool updateEquipment(int id,const string &newName, const string &newType,double newRate );
+    bool updateEquipment(int id, const string &newName, const string &newType, double newRate);
     bool deleteEquipment(int id);
     // Rent Workflow (Queue)
     double calculateCost(int id, int days) const;
@@ -46,6 +47,7 @@ private:
     void displayInorder() const;
     void displayPreorder() const;
     void displaySummary() const;
+    void displayInventory() const;
 };
 
 #endif
