@@ -17,7 +17,6 @@ Tests were run from the main menu of the final program in the documented order, 
 - Equipment IDs start at `100` and request IDs start at `200`, so they are easy to tell apart from days and menu numbers.
 - `Option 10 → 6` means main menu option 10, then display menu option 6.
 - A `/` inside a cell means a new line in the program output.
-- Money can print with different decimals (`$150`, `$150.0` or `$150.00`) because of earlier display options. The number must match.
 - To repeat TC-43 and TC-44: `Get-Content stack_full_input.txt | .\rental.exe` (Windows PowerShell) or `./rental < stack_full_input.txt` (Mac and Linux).
  
 ## 1. Linked List and BST: Add, Update, Delete (Options 1, 2, 3)
