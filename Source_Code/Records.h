@@ -9,7 +9,7 @@ struct Equipment
     double dailyRate; //  price for one day.
     bool isRented;    // rented 1, returned 0
     std::string rentedBy;
-    int rentedDays; 
+    int rentedDays;
 };
 
 struct RentalRequest
