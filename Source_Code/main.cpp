@@ -217,13 +217,21 @@ void runMainMenu(RentalSystem &rs)
         }
 
         case 10:
+        {
             runDisplayMenu(rs);
             break;
+        }
+
         case 0:
+        {
             cout << "Goodbye!\n";
             break;
+        }
+
         default:
+        {
             cout << "[Error] Invalid choice(0-10).\n";
+        }
         }
     } while (choice != 0);
 }

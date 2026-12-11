@@ -276,7 +276,7 @@ void LinkedList::displayAvailable() const
             cout << "Equipment ID  :" << current->data.id << "\n"
                  << "Name  :" << current->data.name << "\n"
                  << "Type  :" << current->data.type << "\n"
-                 << "DailyRate  :" << fixed << setprecision(1) << current->data.dailyRate<<"\n"
+                 << "DailyRate  :" << fixed << setprecision(1) << current->data.dailyRate << "\n"
                  << "==================================================\n";
 
             Available = true;

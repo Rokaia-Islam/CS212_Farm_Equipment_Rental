@@ -18,6 +18,7 @@ bool RentalSystem::checkPositiveInt(int value, const string &fieldName) const
     }
     return true;
 }
+
 bool RentalSystem::checkPositiveNumber(double value, const string &fieldName) const
 {
     if (value <= 0)
@@ -27,6 +28,7 @@ bool RentalSystem::checkPositiveNumber(double value, const string &fieldName) co
     }
     return true;
 }
+
 bool RentalSystem::checkNotEmpty(const string &value, const string &fieldName) const
 {
     if (value.empty())
@@ -43,6 +45,7 @@ bool RentalSystem::checkEquipmentInfo(const string &name, const string &type, do
            checkNotEmpty(type, "Type") &&
            checkPositiveNumber(rate, "Daily rate");
 }
+
 bool RentalSystem::checkEquipmentExists(int id)
 {
     if (inventory.findById(id) == nullptr || equipmentTree.findEquipment(id) == nullptr)
@@ -53,8 +56,8 @@ bool RentalSystem::checkEquipmentExists(int id)
     }
     return true;
 }
-bool RentalSystem::addEquipment(const Equipment &input)
 
+bool RentalSystem::addEquipment(const Equipment &input)
 {
     // add to linkedlist
     if (!checkPositiveInt(input.id, "ID") || !checkEquipmentInfo(input.name, input.type, input.dailyRate))
@@ -86,6 +89,7 @@ bool RentalSystem::addEquipment(const Equipment &input)
     }
     return true;
 }
+
 bool RentalSystem::deleteEquipment(int id)
 {
     if (!checkPositiveInt(id, "ID") || !checkEquipmentExists(id))
@@ -166,12 +170,13 @@ bool RentalSystem::submitRequest(const RentalRequest &req)
     rentalQueue.Enqueue(req);
     return true;
 }
+
 bool RentalSystem::processNextRequest(RentalRequest &processed, double &cost)
 {
     RentalRequest next;
     if (!rentalQueue.Front(next))
     {
-        cout<<"[Error] There are no pending requests.\n";
+        cout << "[Error] There are no pending requests.\n";
         return false;
     }
     Equipment *listEquipment = inventory.findById(next.equipmentId);
@@ -290,6 +295,7 @@ bool RentalSystem::undoLastReturn()
     e->rentedDays = last.days;
     return true;
 }
+
 //======display=====
 void RentalSystem::displayInorder() const
 {
@@ -368,6 +374,7 @@ void RentalSystem::displaySummary() const
 
     cout << "==================================================\n";
 }
+
 void RentalSystem::displayAvailable() const
 {
     if (inventory.isEmpty())
@@ -378,6 +385,7 @@ void RentalSystem::displayAvailable() const
     cout << "Available Equipment : " << inventory.countAvailable() << "\n";
     inventory.displayAvailable();
 }
+
 void RentalSystem::displayRented() const
 {
     if (inventory.isEmpty())
@@ -493,6 +501,6 @@ void RentalSystem::displaySortedByRate() const
 }
 
 void RentalSystem::displayInventory() const
-{ 
+{
     inventory.displayEquipment();
 }
