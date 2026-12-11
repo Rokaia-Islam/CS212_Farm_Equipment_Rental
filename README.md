@@ -7,7 +7,7 @@
 
 <p align="center">
   <strong>Academic Year:</strong> Fall 2026–2027<br>
-  <strong>Practical Section:</strong> 7182<br>
+  <strong>Practical Section:</strong> 7182 / 7180 <br>
   <strong>Team:</strong> 93
 </p>
 
@@ -211,13 +211,13 @@ The system checks input to prevent invalid data and operations:
 
 ## 10. Team Members and Responsibilities
 
-| No. | Team Member             | Student ID  | Responsibility                                       |
-| :-: | ----------------------- | :---------: | ---------------------------------------------------- |
-|  1  | Rokaia Islam Abdulhamid | `200069008` | `BST` and `search by ID`                             |
-|  2  | Amal Mohamed Rabie      | `200066915` | `Linked list` and `equipment records`                |
-|  3  | Rokia Ashraf Ahmed      | `200069217` | `Queue `and `rental requests`                        |
-|  4  | Salma Mohamed Ahmed     | `200070043` | `Return stack` and `undo`                            |
-|  5  | Jana Sherif Mostafa     | `200067650` | `RentalSystem`,` validation`, `menu and integration` |
+| No. | Team Member             | Student ID  | Responsibility                                                  |
+| :-: | ----------------------- | :---------: | --------------------------------------------------------------- |
+|  1  | Rokaia Islam Abdulhamid | `200069008` | `BST` and `search by ID`                                        |
+|  2  | Amal Mohamed Rabie      | `200066915` | `Linked list` and `equipment records`                           |
+|  3  | Rokia Ashraf Ahmed      | `200069217` | `Queue `and `rental requests`                                   |
+|  4  | Salma Mohamed Ahmed     | `200070043` | `Return stack` and `undo`                                       |
+|  5  | Jana Sherif Mostafa     | `200067650` | `RentalSystem`,` Sorting and Searching`, `menu and integration` |
 
 ---
 
