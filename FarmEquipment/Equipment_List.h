@@ -37,6 +37,8 @@ public:
     bool returnEquipment(int id);
     int countAvailable() const;
     int countRented() const;
+    void displayAvailable() const;
+    void displayRented() const;
 };
 
 #endif
