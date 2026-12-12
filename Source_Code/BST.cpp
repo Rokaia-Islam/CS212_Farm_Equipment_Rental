@@ -89,18 +89,7 @@ node* BST::findMin(node* r) const{
     
 
 }
-node* BST::findMax(node* r) const{
-    if(r==NULL){
-        return NULL;
-    }
-    if (r->right==NULL){
-        return r;
-    }
-    
-    return findMax(r->right);
-    
 
-}
 node* BST::remove(node* r,int id,bool& removed){
     if(r==NULL){
         removed=false;
@@ -304,28 +293,6 @@ bool BST::updateEquipment(int id ,const string &newName,const string & newType,d
     return true;
 
  }
-
-void BST::displayAvailable(node* r) const{
-    if(r==NULL){
-        return;
-    }
-    displayAvailable(r->left);
-    if(!r->item.isRented){
-        printEquipment(r->item);
-    }
-    displayAvailable(r->right);
-}
-
-void BST::displayRented(node* r) const{
-    if(r==NULL){
-        return;
-    }
-    displayRented(r->left);
-    if(r->item.isRented){
-        printEquipment(r->item);
-    }
-    displayRented(r->right);
-}
 
 void BST::destroyTree(node* r){
     if(r==NULL){
