@@ -23,6 +23,7 @@ class BST {
     node* search(node* r,int id) const;
     Equipment* findEquipment(int id) const;
     node* findMin(node* r) const;
+    node* findMax(node* r) const;
     node* remove(node* r,int id,bool& removed);
     bool removeEquipment(int id);//wrapper function
     bool isempty() const;
