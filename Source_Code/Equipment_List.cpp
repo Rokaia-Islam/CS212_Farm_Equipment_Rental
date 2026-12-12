@@ -5,22 +5,6 @@
 #include "Equipment_List.h"
 using namespace std;
 
-bool LinkedList::isValid(const Equipment &e) const
-{
-
-    if (e.id <= 0)
-    {
-        return false;
-    }
-
-    if (e.dailyRate <= 0 || e.name.empty() || e.type.empty())
-    {
-        return false;
-    }
-
-    return true;
-}
-
 LinkedList::LinkedList()
 {
     head = nullptr;
@@ -52,10 +36,11 @@ bool LinkedList::addEquipment(const Equipment &e)
 {
 
     // Validation
-    if (!isValid(e))
+    if (e.id <= 0 || e.dailyRate <= 0 || e.name.empty() || e.type.empty())
     {
         return false;
     }
+
     if (findById(e.id) != nullptr)
     {
         return false;
@@ -207,7 +192,7 @@ void LinkedList::displayEquipment() const
         cout << current->data.id << "\t"
              << current->data.name << "\t"
              << current->data.type << "\t"
-             << fixed << setprecision(1) << current->data.dailyRate << "\t"
+             << current->data.dailyRate << "\t"
              << (current->data.isRented ? "Rented" : "Available") << "\t"
              << current->data.rentedBy << "\t"
              << endl;

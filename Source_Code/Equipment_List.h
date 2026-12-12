@@ -16,7 +16,6 @@ private:
     Node *tail;
     int count;
 
-    bool isValid(const Equipment &e) const;
 
 public:
     LinkedList();
